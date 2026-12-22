@@ -5,7 +5,7 @@ Este guia é para quem nunca viu o projeto. São dois caminhos:
 - **[Parte A: usar no Claude](#parte-a-usar-no-claude).** Você conversa, aprova cada etapa e recebe o vídeo. Não precisa programar.
 - **[Parte B: rodar no seu computador](#parte-b-rodar-no-seu-computador-opcional).** Para quem quer mexer no motor. É opcional.
 
-Antes, [assista ao vídeo aprovado](../modelo/o-velho-que-queimou-a-colheita.mp4). Ele tem 68 segundos e explica o padrão melhor do que qualquer texto.
+Antes, [baixe e assista ao vídeo aprovado](../modelo/o-velho-que-queimou-a-colheita.mp4?raw=true). Ele tem 68 segundos e explica o padrão melhor do que qualquer texto.
 
 ---
 
@@ -21,14 +21,12 @@ Um vídeo completo é um trabalho longo, com muitas etapas, e conta no limite de
 
 ### Montar tudo (uma vez só)
 
-1. **Baixe os quatro arquivos:**
-   - [`animezorde-v2-studio.skill`](../animezorde-v2-studio.skill)
+1. **Baixe tudo.** Na [página inicial do repositório](../../README.md), clique no botão verde **Code** > **Download ZIP** e descompacte. Você vai usar quatro arquivos da pasta `v2`:
+   - [`animezorde-v2-studio.skill`](../animezorde-v2-studio.skill?raw=true)
    - [`PROMPT_MESTRE.md`](../PROMPT_MESTRE.md)
    - [`PADRAO_DE_VIDEO.md`](../PADRAO_DE_VIDEO.md)
    - [`SHORT_AI_BLUEPRINT.md`](../SHORT_AI_BLUEPRINT.md)
-
-   Em cada um, use o botão de download do GitHub. Outra opção é baixar o repositório inteiro: botão **Code** > **Download ZIP**.
-2. **Instale a skill.** Abra [claude.ai/plugins](https://claude.ai/plugins), clique em Adicionar (*Add*) > *Upload plugin* e escolha o arquivo `.skill`. Se o seu menu mostrar *Customize*, o caminho é *Customize > Skills > Upload skill*. Não descompacte o arquivo.
+2. **Instale a skill.** Abra [claude.ai/plugins](https://claude.ai/plugins), clique em Adicionar (*Add*) > *Upload plugin* e escolha o arquivo `.skill`, sem descompactar. Se o seu menu mostrar *Customize*, o caminho é *Customize > Skills > Upload skill*.
 3. **Crie um Project** e cole o conteúdo do `PROMPT_MESTRE.md` nas instruções dele, a partir da linha `# PROMPT MESTRE`.
 4. **Adicione os outros dois `.md`** aos arquivos do Project.
 5. **Teste.** Abra uma conversa dentro do Project e mande:

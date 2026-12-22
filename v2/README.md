@@ -16,7 +16,7 @@ Está chegando agora? Vá direto para o **[guia, parte 1: Comece aqui](guia/1-co
 
 | Arquivo | O que é |
 |---|---|
-| [`modelo/o-velho-que-queimou-a-colheita.mp4`](modelo/o-velho-que-queimou-a-colheita.mp4) | o vídeo aprovado, em 720×1280 |
+| [`modelo/o-velho-que-queimou-a-colheita.mp4`](modelo/o-velho-que-queimou-a-colheita.mp4?raw=true) | o vídeo aprovado, em 720×1280 (o link baixa o arquivo) |
 | [`modelo/plano-a-plano.md`](modelo/plano-a-plano.md) | os 39 planos: fala, cena, luz e câmera |
 | [quadros](skill/animezorde-v2-studio/references/modelo-aprovado/quadros.jpg) e [elenco](skill/animezorde-v2-studio/references/modelo-aprovado/elenco.jpg) | as imagens que servem de comparação |
 
@@ -32,7 +32,7 @@ Está chegando agora? Vá direto para o **[guia, parte 1: Comece aqui](guia/1-co
 
 | Arquivo ou pasta | O que é |
 |---|---|
-| [`animezorde-v2-studio.skill`](animezorde-v2-studio.skill) | a skill pronta para instalar no Claude |
+| [`animezorde-v2-studio.skill`](animezorde-v2-studio.skill?raw=true) | a skill pronta para instalar no Claude |
 | [`skill/animezorde-v2-studio/`](skill/animezorde-v2-studio/) | a mesma skill, aberta: o passo a passo ([`SKILL.md`](skill/animezorde-v2-studio/SKILL.md)), as referências e o **kit** (motor, boneco, cenários, efeitos, sons e conferências) |
 | [`banco-de-pecas.md`](skill/animezorde-v2-studio/references/banco-de-pecas.md) | tudo o que já existe para montar uma cena |
 | [`motor.md`](skill/animezorde-v2-studio/references/motor.md) | como o motor funciona, para quem vai mexer no código |

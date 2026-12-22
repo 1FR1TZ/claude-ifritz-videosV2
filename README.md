@@ -2,9 +2,9 @@
 
 Aqui está tudo o que faz um vídeo do canal **[@animezorde](https://www.tiktok.com/@animezorde)** (TikTok): histórias, teorias e curiosidades de anime e mangá em 70 a 90 segundos, com um boneco 2.5D num mundo 3D. As cenas, a trilha e os efeitos são feitos em código, com a ajuda do Claude.
 
-[![Quatro momentos do vídeo aprovado](v2/modelo/previa.gif)](v2/modelo/o-velho-que-queimou-a-colheita.mp4)
+[![Quatro momentos do vídeo aprovado](v2/modelo/previa.gif)](v2/modelo/o-velho-que-queimou-a-colheita.mp4?raw=true)
 
-**[▶ Assistir ao vídeo aprovado](v2/modelo/o-velho-que-queimou-a-colheita.mp4)** (68 s, 19 MB). Ele é o modelo de imagem, ritmo, legenda e som. A voz é uma guia provisória; nos vídeos publicados entra a narração do canal.
+**[▶ Baixar e assistir ao vídeo aprovado](v2/modelo/o-velho-que-queimou-a-colheita.mp4?raw=true)** (68 s, 19 MB; o GitHub não toca vídeo na página). Ele é o modelo de imagem, ritmo, legenda e som. A voz é uma guia provisória; nos vídeos publicados entra a narração do canal.
 
 ## Por onde começar
 
@@ -16,7 +16,7 @@ Aqui está tudo o que faz um vídeo do canal **[@animezorde](https://www.tiktok.
 | Usar o método em outro canal | [4. Usar em outro canal](v2/guia/4-usar-em-outro-canal.md) |
 | Tirar uma dúvida, resolver um erro ou entender um termo | [5. Dúvidas e glossário](v2/guia/5-duvidas-e-glossario.md) |
 | Estudar o vídeo aprovado por dentro | [Plano a plano](v2/modelo/plano-a-plano.md): os 39 planos, com fala, cena e câmera |
-| Só baixar a skill | [animezorde-v2-studio.skill](v2/animezorde-v2-studio.skill) |
+| Só baixar a skill | [animezorde-v2-studio.skill](v2/animezorde-v2-studio.skill?raw=true) |
 
 Os documentos que mandam no resultado são três: o [Prompt Mestre](v2/PROMPT_MESTRE.md) (as instruções do canal), o [Padrão de vídeo](v2/PADRAO_DE_VIDEO.md) (as regras de imagem, som e ritmo) e o [dossiê das referências](v2/SHORT_AI_BLUEPRINT.md) (de onde veio o ritmo, medido quadro a quadro).
 

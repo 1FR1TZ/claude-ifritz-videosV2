@@ -2,7 +2,7 @@
 
 "O velho que queimou a colheita" tem 39 planos em 68 segundos. A tabela mostra o que a voz diz, o que aparece e o que a câmera faz em cada um. Use como gabarito de ritmo ao planejar uma história nova.
 
-**[▶ Assistir ao vídeo](o-velho-que-queimou-a-colheita.mp4)** (720×1280, 19 MB, com a voz-guia provisória)
+**[▶ Baixar e assistir ao vídeo](o-velho-que-queimou-a-colheita.mp4?raw=true)** (720×1280, 19 MB, com a voz-guia provisória)
 
 ![Um quadro de cada um dos 39 planos](planos.jpg)
 
