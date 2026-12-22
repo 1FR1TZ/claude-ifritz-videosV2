@@ -55,6 +55,7 @@ O mais recente. Se a data não ajuda, a ordem é: o que o dono do canal disser, 
 | `instale o Playwright` | Falta o navegador que desenha os quadros | Na pasta do projeto: `npm i playwright` e `npx playwright install --with-deps chromium` |
 | `instale: pip install …` | Faltam bibliotecas do Python | Rode o comando que aparece. No WSL e em servidores, troque `opencv-python` por `opencv-python-headless` |
 | `expressão desconhecida` ou `personagem desconhecido` | O nome não existe no elenco | Veja os nomes válidos no [banco de peças](../skill/animezorde-v2-studio/references/banco-de-pecas.md) |
+| `404 (Not Found)` ou `GPU stall` durante o render | Avisos do navegador, sem efeito no vídeo | Nada. Se terminou com `DONE`, deu certo |
 | `INCOMPLETO: … quadros` | O render parou no meio | Rode `bash render_tudo.sh` de novo: ele continua |
 | `frames/ já passou pelo dissolve.py` | Os quadros já receberam as fusões | Para refazer tudo: `bash render_tudo.sh --limpo` |
 | `faltam quadros` | O filme não tem todos os quadros | Termine o render antes do `finish.sh` |
