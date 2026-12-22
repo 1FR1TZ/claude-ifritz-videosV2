@@ -1,0 +1,43 @@
+<html><head><meta charset="utf-8"></head><body style="margin:0;background:#ece6d8"><canvas id="c"></canvas>
+<script type="module">
+// Folha de efeitos (fx.js) para aprovação: cada efeito em três momentos no fundo escuro e um no fundo claro.
+// node tools/cardshot.mjs 'efeitos.html' stills/efeitos.png   (e=energia,raio,... para escolher; cor=#hex para testar)
+import * as FX from './fx.js';
+import { Pen } from './toonbase.js'; import { boneco, PenC } from './boneco.js';
+await document.fonts.load('60px Anton').catch(() => {});
+const q = new URLSearchParams(location.search), cor = q.get('cor') || undefined;
+const LINHAS = {
+  energia: [(v) => FX.energia(v, 1, { cor }), [0.2, 0.9, 1.6], 'energia(s, força)'],
+  carga: [(v) => FX.energia(v, 0.7, { cor, suga: true }), [0.2, 0.9, 1.6], 'energia(s, 0,7, { suga })'],
+  raio: [(v) => FX.raio(v * 2, v, { cor }), [0.25, 0.6, 1], 'raio(s, comprimento)'],
+  relampago: [(v) => FX.relampago(v, { cor }), [0.1, 0.4, 0.7], 'relampago(s)'],
+  fogo: [(v) => FX.fogo(v, 1), [0.2, 0.9, 1.6], 'fogo(s, força)'],
+  fumaca: [(v) => FX.fumaca(v, 1), [0.5, 1.5, 2.5], 'fumaca(s, força)'],
+  explosao: [(v) => FX.explosao(v), [0.08, 0.3, 0.6], 'explosao(progresso)'],
+  poeira: [(v) => FX.poeira(v), [0.15, 0.4, 0.7], 'poeira(progresso)'],
+  impacto: [(v) => FX.impacto(v), [0.1, 0.3, 0.7], 'impacto(progresso)'],
+  onda: [(v) => FX.onda(v), [0.15, 0.4, 0.7], 'onda(progresso)'],
+  aura: [(v) => FX.aura(v, { cor }), [0.2, 0.9, 1.6], 'aura(s) atrás do personagem'],
+  brilhos: [(v) => FX.brilhos(v), [0.2, 0.9, 1.6], 'brilhos(s)'],
+  velocidade: [(v) => FX.velocidade(v, { tipo: 'radial', cor: '#ffffff' }), [0.1, 0.5, 0.9], 'velocidade radial (tela)'],
+  velocidade_reta: [(v) => FX.velocidade(v, { tipo: 'reto', cor: '#ffffff' }), [0.1, 0.5, 0.9], 'velocidade reta (tela)'],
+};
+const nomes = (q.get('e') || Object.keys(LINHAS).join(',')).split(',');
+const W = 300, H = 300, L = 300, c = document.getElementById('c'), g = c.getContext('2d');
+c.width = L + 4 * W; c.height = nomes.length * H;
+nomes.forEach((nome, r) => {
+  const [mk, vals, rot] = LINHAS[nome], y0 = r * H;
+  g.fillStyle = '#ece6d8'; g.fillRect(0, y0, L, H); g.fillStyle = '#2a1a14'; g.font = '34px Anton'; g.textAlign = 'left'; g.fillText(nome, 16, y0 + 60);
+  g.font = '20px sans-serif'; g.fillText(rot, 16, y0 + 96);
+  [...vals, vals[1]].forEach((v, i) => {
+    const x0 = L + i * W, escuro = i < 3; g.fillStyle = escuro ? '#23263a' : '#e8e1cf'; g.fillRect(x0, y0, W, H);
+    if (i < 3) { g.fillStyle = 'rgba(255,255,255,0.5)'; g.font = '18px sans-serif'; g.fillText(String(v), x0 + 8, y0 + 22); }
+    const card = mk(v), k = Math.min((W - 20) / card.dw, (H - 20) / card.dh);
+    g.save(); g.beginPath(); g.rect(x0, y0, W, H); g.clip(); g.translate(x0 + (W - card.dw * k) / 2, y0 + (H - card.dh * k) / 2); g.scale(k, k);
+    card.draw(new Pen(g), g);
+    if (nome === 'aura') { g.save(); g.translate(0, 95); boneco(new PenC(g), g, 'moco', { expr: 'determined', R: [60, 70], L: [60, 70] }); g.restore(); }   // o boneco vai na frente da aura
+    g.restore();
+  });
+});
+window.done = true;
+</script></body></html>

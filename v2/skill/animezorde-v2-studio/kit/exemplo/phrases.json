@@ -1,0 +1,374 @@
+{
+ "duration": 68.139875,
+ "frames": 2044,
+ "phrases": [
+  {
+   "i": 0,
+   "text": "Ele queimou um ano inteiro de arroz de propósito,",
+   "start": 0.03,
+   "end": 2.68,
+   "f0": 1,
+   "f1": 80
+  },
+  {
+   "i": 1,
+   "text": "e agora a vila toda corre pra cima dele.",
+   "start": 2.78,
+   "end": 4.93,
+   "f0": 83,
+   "f1": 148
+  },
+  {
+   "i": 2,
+   "text": "Dez minutos antes,",
+   "start": 5.36,
+   "end": 6.51,
+   "f0": 161,
+   "f1": 195
+  },
+  {
+   "i": 3,
+   "text": "está todo mundo na praia,",
+   "start": 6.585,
+   "end": 7.835,
+   "f0": 198,
+   "f1": 235
+  },
+  {
+   "i": 4,
+   "text": "montando uma festa.",
+   "start": 7.91,
+   "end": 9.01,
+   "f0": 237,
+   "f1": 270
+  },
+  {
+   "i": 5,
+   "text": "O chão treme,",
+   "start": 9.32,
+   "end": 10.02,
+   "f0": 280,
+   "f1": 301
+  },
+  {
+   "i": 6,
+   "text": "e ninguém liga.",
+   "start": 10.095,
+   "end": 10.995,
+   "f0": 303,
+   "f1": 330
+  },
+  {
+   "i": 7,
+   "text": "Só que,",
+   "start": 11.425,
+   "end": 11.7,
+   "f0": 343,
+   "f1": 351
+  },
+  {
+   "i": 8,
+   "text": "do morro,",
+   "start": 11.75,
+   "end": 12.25,
+   "f0": 352,
+   "f1": 368
+  },
+  {
+   "i": 9,
+   "text": "ele vê o mar indo embora.",
+   "start": 12.325,
+   "end": 13.775,
+   "f0": 370,
+   "f1": 413
+  },
+  {
+   "i": 10,
+   "text": "Os barcos encalham,",
+   "start": 14.085,
+   "end": 15.26,
+   "f0": 423,
+   "f1": 458
+  },
+  {
+   "i": 11,
+   "text": "e todo mundo corre pra olhar.",
+   "start": 15.36,
+   "end": 16.935,
+   "f0": 461,
+   "f1": 508
+  },
+  {
+   "i": 12,
+   "text": "Ele grita lá de cima.",
+   "start": 17.325,
+   "end": 18.775,
+   "f0": 520,
+   "f1": 563
+  },
+  {
+   "i": 13,
+   "text": "Ninguém escuta.",
+   "start": 18.985,
+   "end": 20.16,
+   "f0": 570,
+   "f1": 605
+  },
+  {
+   "i": 14,
+   "text": "Então põe fogo na única coisa que dá pra ver da praia.",
+   "start": 20.51,
+   "end": 23.785,
+   "f0": 615,
+   "f1": 714
+  },
+  {
+   "i": 15,
+   "text": "O neto se desespera:",
+   "start": 24.135,
+   "end": 25.36,
+   "f0": 724,
+   "f1": 761
+  },
+  {
+   "i": 16,
+   "text": "vô,",
+   "start": 25.485,
+   "end": 25.635,
+   "f0": 765,
+   "f1": 769
+  },
+  {
+   "i": 17,
+   "text": "é tudo que a gente tem!",
+   "start": 25.685,
+   "end": 27.01,
+   "f0": 771,
+   "f1": 810
+  },
+  {
+   "i": 18,
+   "text": "Aí o sino toca,",
+   "start": 27.44,
+   "end": 28.24,
+   "f0": 823,
+   "f1": 847
+  },
+  {
+   "i": 19,
+   "text": "e quatrocentas pessoas sobem gritando:",
+   "start": 28.315,
+   "end": 30.34,
+   "f0": 849,
+   "f1": 910
+  },
+  {
+   "i": 20,
+   "text": "apaga isso!",
+   "start": 30.39,
+   "end": 31.215,
+   "f0": 912,
+   "f1": 936
+  },
+  {
+   "i": 21,
+   "text": "Mas ele não deixa.",
+   "start": 31.565,
+   "end": 32.79,
+   "f0": 947,
+   "f1": 984
+  },
+  {
+   "i": 22,
+   "text": "Está contando cabeças.",
+   "start": 33.02,
+   "end": 34.67,
+   "f0": 991,
+   "f1": 1040
+  },
+  {
+   "i": 23,
+   "text": "Quando a última avó chega,",
+   "start": 35.0,
+   "end": 36.5,
+   "f0": 1050,
+   "f1": 1095
+  },
+  {
+   "i": 24,
+   "text": "ele aponta pro mar.",
+   "start": 36.55,
+   "end": 37.675,
+   "f0": 1096,
+   "f1": 1130
+  },
+  {
+   "i": 25,
+   "text": "Ele sabia:",
+   "start": 38.165,
+   "end": 38.815,
+   "f0": 1145,
+   "f1": 1164
+  },
+  {
+   "i": 26,
+   "text": "tsunami é o oceano inteiro balançando,",
+   "start": 38.89,
+   "end": 40.99,
+   "f0": 1167,
+   "f1": 1230
+  },
+  {
+   "i": 27,
+   "text": "feito água na banheira.",
+   "start": 41.115,
+   "end": 42.315,
+   "f0": 1233,
+   "f1": 1269
+  },
+  {
+   "i": 28,
+   "text": "Se a parte baixa chega primeiro,",
+   "start": 42.645,
+   "end": 44.445,
+   "f0": 1279,
+   "f1": 1333
+  },
+  {
+   "i": 29,
+   "text": "a praia seca.",
+   "start": 44.52,
+   "end": 45.42,
+   "f0": 1336,
+   "f1": 1363
+  },
+  {
+   "i": 30,
+   "text": "Logo atrás vem a alta.",
+   "start": 45.65,
+   "end": 47.225,
+   "f0": 1370,
+   "f1": 1417
+  },
+  {
+   "i": 31,
+   "text": "Quando eles se viram,",
+   "start": 47.735,
+   "end": 48.61,
+   "f0": 1432,
+   "f1": 1458
+  },
+  {
+   "i": 32,
+   "text": "o mar voltou,",
+   "start": 48.66,
+   "end": 49.385,
+   "f0": 1460,
+   "f1": 1482
+  },
+  {
+   "i": 33,
+   "text": "mais alto que os telhados.",
+   "start": 49.485,
+   "end": 51.01,
+   "f0": 1485,
+   "f1": 1530
+  },
+  {
+   "i": 34,
+   "text": "Leva tudo,",
+   "start": 51.36,
+   "end": 51.96,
+   "f0": 1541,
+   "f1": 1559
+  },
+  {
+   "i": 35,
+   "text": "e não tem ninguém em casa.",
+   "start": 52.01,
+   "end": 53.485,
+   "f0": 1560,
+   "f1": 1605
+  },
+  {
+   "i": 36,
+   "text": "Essa é a lenda.",
+   "start": 53.975,
+   "end": 54.975,
+   "f0": 1619,
+   "f1": 1649
+  },
+  {
+   "i": 37,
+   "text": "Na vida real,",
+   "start": 55.35,
+   "end": 56.0,
+   "f0": 1660,
+   "f1": 1680
+  },
+  {
+   "i": 38,
+   "text": "estava escuro,",
+   "start": 56.05,
+   "end": 56.75,
+   "f0": 1682,
+   "f1": 1702
+  },
+  {
+   "i": 39,
+   "text": "e o fogo mostrou o caminho.",
+   "start": 56.825,
+   "end": 58.225,
+   "f0": 1705,
+   "f1": 1747
+  },
+  {
+   "i": 40,
+   "text": "Depois,",
+   "start": 58.875,
+   "end": 59.375,
+   "f0": 1766,
+   "f1": 1781
+  },
+  {
+   "i": 41,
+   "text": "ele gastou a fortuna num muro gigante.",
+   "start": 59.425,
+   "end": 61.525,
+   "f0": 1783,
+   "f1": 1846
+  },
+  {
+   "i": 42,
+   "text": "Noventa e dois anos depois do fogo,",
+   "start": 61.875,
+   "end": 63.725,
+   "f0": 1856,
+   "f1": 1912
+  },
+  {
+   "i": 43,
+   "text": "o mar voltou,",
+   "start": 63.8,
+   "end": 64.575,
+   "f0": 1914,
+   "f1": 1937
+  },
+  {
+   "i": 44,
+   "text": "e o muro segurou.",
+   "start": 64.675,
+   "end": 65.625,
+   "f0": 1940,
+   "f1": 1969
+  },
+  {
+   "i": 45,
+   "text": "E o homem que pagou por esse muro?",
+   "start": 66.055,
+   "end": 67.98,
+   "f0": 1982,
+   "f1": 2039
+  }
+ ]
+}
