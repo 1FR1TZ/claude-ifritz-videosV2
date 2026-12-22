@@ -58,7 +58,7 @@ Cinco partes, com os tempos de um vídeo de 80 segundos. Os exemplos são do ví
 | **4. Virada ou clímax** | 58 a 70 s | o que justifica assistir até o fim | "Leva tudo, e não tem ninguém em casa." |
 | **5. Encerramento** | até o fim | o que é fato ou lenda, o dado final e o gancho para comentar | "E o homem que pagou por esse muro?" |
 
-**O molde que mais rende** é o do azarão com um mecanismo escondido: alguém faz uma coisa absurda, todo mundo fica contra, e uma explicação simples, comparada com algo de casa, prova que ele estava certo. No vídeo aprovado, o tsunami é a água balançando na banheira.
+**O molde do vídeo aprovado** é o do azarão com um mecanismo escondido: alguém faz uma coisa absurda, todo mundo fica contra, e uma explicação simples, comparada com algo de casa, prova que ele estava certo. Aqui, o tsunami é a água balançando na banheira. Três das cinco referências estudadas seguem esse mesmo molde.
 
 **Micro-virada** é qualquer mudança que renova a atenção: uma pose nova, uma reação no rosto, a câmera que se aproxima, um lugar diferente ou uma informação que contraria a anterior.
 

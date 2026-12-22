@@ -29,25 +29,23 @@ A etiqueta também tem de dizer a verdade. Como a cena da multidão é lenda, el
 
 É só isto que se cola no Google AI Studio (<https://aistudio.google.com/generate-speech>), voz **Puck**:
 
-```text
-Ele queimou um ano inteiro de arroz de propósito, e agora a vila toda corre pra cima dele.
-
-Dez minutos antes, está todo mundo na praia, montando uma festa. O chão treme, e ninguém liga.
-
-Só que, do morro, ele vê o mar indo embora. Os barcos encalham, e todo mundo corre pra olhar.
-
-Ele grita lá de cima. Ninguém escuta. Então põe fogo na única coisa que dá pra ver da praia. O neto se desespera: vô, é tudo que a gente tem!
-
-Aí o sino toca, e quatrocentas pessoas sobem gritando: apaga isso! Mas ele não deixa. Está contando cabeças. Quando a última avó chega, ele aponta pro mar.
-
-Ele sabia: tsunami é o oceano inteiro balançando, feito água na banheira. Se a parte baixa chega primeiro, a praia seca. Logo atrás vem a alta.
-
-Quando eles se viram, o mar voltou, mais alto que os telhados. Leva tudo, e não tem ninguém em casa.
-
-Essa é a lenda. Na vida real, estava escuro, e o fogo mostrou o caminho. Depois, ele gastou a fortuna num muro gigante. Noventa e dois anos depois do fogo, o mar voltou, e o muro segurou.
-
-E o homem que pagou por esse muro?
-```
+> Ele queimou um ano inteiro de arroz de propósito, e agora a vila toda corre pra cima dele.
+>
+> Dez minutos antes, está todo mundo na praia, montando uma festa. O chão treme, e ninguém liga.
+>
+> Só que, do morro, ele vê o mar indo embora. Os barcos encalham, e todo mundo corre pra olhar.
+>
+> Ele grita lá de cima. Ninguém escuta. Então põe fogo na única coisa que dá pra ver da praia. O neto se desespera: vô, é tudo que a gente tem!
+>
+> Aí o sino toca, e quatrocentas pessoas sobem gritando: apaga isso! Mas ele não deixa. Está contando cabeças. Quando a última avó chega, ele aponta pro mar.
+>
+> Ele sabia: tsunami é o oceano inteiro balançando, feito água na banheira. Se a parte baixa chega primeiro, a praia seca. Logo atrás vem a alta.
+>
+> Quando eles se viram, o mar voltou, mais alto que os telhados. Leva tudo, e não tem ninguém em casa.
+>
+> Essa é a lenda. Na vida real, estava escuro, e o fogo mostrou o caminho. Depois, ele gastou a fortuna num muro gigante. Noventa e dois anos depois do fogo, o mar voltou, e o muro segurou.
+>
+> E o homem que pagou por esse muro?
 
 Instrução de estilo:
 

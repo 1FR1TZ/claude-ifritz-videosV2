@@ -85,7 +85,8 @@ Testado em **Linux (Ubuntu)**, com Node 22, Python 3.13, ffmpeg 6.1 e Google Chr
 
 ```bash
 sudo apt update && sudo apt install -y git ffmpeg python3-pip
-pip install --break-system-packages numpy scipy soundfile pillow opencv-python-headless
+pip install --break-system-packages \
+  numpy scipy soundfile pillow opencv-python-headless
 ```
 
 O Node precisa ser o 22 ou mais novo: [nodejs.org](https://nodejs.org/pt/download). No Ubuntu 22.04, tire o `--break-system-packages` do comando.
@@ -97,9 +98,13 @@ git clone https://github.com/1FR1TZ/claude-ifritz-videosV2
 cd claude-ifritz-videosV2
 bash v2/skill/animezorde-v2-studio/kit/setup.sh ~/shorts-v2/modelo
 cd ~/shorts-v2/modelo
-npx playwright install --with-deps chromium        # pule se o Linux já tem o Google Chrome
-SCALE=0.5 node render.mjs stills/ver "30,700,1010"  # três quadros de teste
-python3 sheet.py stills/ver stills/ver.jpg          # junta os três numa folha
+
+# pule esta linha se o Linux já tem o Google Chrome
+npx playwright install --with-deps chromium
+
+# três quadros de teste, juntos numa folha
+SCALE=0.5 node render.mjs stills/ver "30,700,1010"
+python3 sheet.py stills/ver stills/ver.jpg
 ```
 
 Abra `stills/ver.jpg` e compare com os [quadros do vídeo aprovado](../skill/animezorde-v2-studio/references/modelo-aprovado/quadros.jpg). O projeto usa os modelos 3D direto da pasta do repositório, então não apague nem mude o repositório de lugar.
@@ -109,12 +114,16 @@ Abra `stills/ver.jpg` e compare com os [quadros do vídeo aprovado](../skill/ani
 Dentro da pasta do projeto, nesta ordem:
 
 ```bash
-bash render_tudo.sh                                    # todos os quadros
-python3 tools/dissolve.py                              # fusão entre os planos
-python3 audio.py                                       # trilha e efeitos
-python3 captions.py                                    # legenda
-python3 mix.py voice.wav work/music.wav work/sfx.wav   # mixagem
-bash finish.sh "O velho que queimou a colheita" modelo # junta tudo em out/modelo.mp4
+bash render_tudo.sh          # todos os quadros
+python3 tools/dissolve.py    # fusão entre os planos
+python3 audio.py             # trilha e efeitos
+python3 captions.py          # legenda
+
+# mixagem
+python3 mix.py voice.wav work/music.wav work/sfx.wav
+
+# junta tudo em out/modelo.mp4
+bash finish.sh "O velho que queimou a colheita" modelo
 ```
 
 O `render_tudo.sh` leva de 20 a 26 minutos num computador de 2 núcleos, sem placa de vídeo. Para um teste rápido, com a metade do tamanho, use `SCALE=0.5 bash render_tudo.sh`: no nosso teste, levou 7 minutos. Se ele parar no meio, rode de novo, que ele continua de onde estava. Para recomeçar, acrescente `--limpo` no fim.
