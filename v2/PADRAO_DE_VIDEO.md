@@ -1,7 +1,7 @@
 # Padrão de vídeo do ANIMEZORDE V2
 
 Todo vídeo do @animezorde sai neste padrão. O texto é o mesmo no projeto do Claude e no GitHub (`v2/PADRAO_DE_VIDEO.md`).
-Última revisão: 23/12/2026, depois de "Os cinco minutos que duraram dois meses".
+Última revisão: 24/12/2026, depois de "Os cinco minutos que duraram dois meses".
 
 - **O que vale, em ordem:** a conversa com o dono do canal, as instruções do projeto (Prompt Mestre), este documento, o `SHORT_AI_BLUEPRINT.md` e a skill `animezorde-v2-studio`. Entre duas regras, vale a mais recente.
 - **Modelo de imagem, luz, legenda, som e ritmo:** "O velho que queimou a colheita", aprovado em 22/12/2026.
@@ -25,6 +25,7 @@ Trava: `[ANATOMY LOCK - 2.5D MODULAR]`
 - **Rosto:** olhos ovais pretos em pé, sobrancelha em traço e boca pequena. Lágrima, suor ou marca de raiva, só quando a cena pede.
 - **Tronco:** cápsula, com a mesma altura de frente, em 3/4 e de perfil.
 - **Braços e pernas:** tubo escuro e fino, com curva macia no lugar da junta. Mãos em luva, sem dedos. Pés curtos.
+- **Pose do corpo de verdade.** De pernas cruzadas, o joelho sai para o lado, as canelas se cruzam na frente, aparece um pé de cada lado e a mão descansa no joelho.
 - **Roupa:** é o que diz quem é quem. Cada personagem tem uma cor forte e um acessório que se lê de longe.
 - **Peça nova** segue a mesma construção, é aprovada na folha de personagens e fica no banco da skill (`banco-de-pecas.md`). Ainda não existem uniforme escolar, jaleco, terno, chute e defesa.
 
@@ -34,11 +35,11 @@ Travas: `[VOLUME, SOMBRA & PROFUNDIDADE]` e `[OVERLAP & LAYER LOCK - Z-ORDER]`
 
 - **Boneco:** cel-shading em dois tons, com passagem macia, um fio de luz na borda do lado do sol e sombra puxando a cor do céu. Entre as peças, sombra do queixo, da faixa, do braço e do cabelo.
 - **Chão:** a silhueta do boneco projetada para o lado oposto ao sol e uma mancha de contato sob os pés.
-- **Camadas, sempre nesta ordem:** cenário 3D → sombras no chão → pernas → roupa → tronco → cabeça e rosto → braços, mãos e objetos → efeitos. Nada atravessa nem troca de lugar.
+- **Camadas, sempre nesta ordem:** cenário 3D → sombras no chão → pernas → roupa → tronco → cabeça e rosto → braços, mãos e objetos → efeitos. Nada atravessa nem troca de lugar. Única exceção: de frente e sentado, as pernas passam para a frente do tronco.
 - **Mundo:** 3D em cel-shading, contorno de nanquim contínuo e cores vivas. Só brilha o que emite luz.
 - **Profundidade em toda cena:** cenário nítido, do primeiro plano ao fundo, sem desfoque. Sol baixo, de trás e de lado: cada objeto tem uma face clara e outra escura, e a sombra comprida vem na direção da câmera. Câmera em ângulo e um pouco alta, para mostrar o chão e o assento, girando devagar. Nunca parede chapada com luz de frente.
 - **Efeito é matéria:** energia, poeira, fumaça e explosão são formas 3D sólidas, que somem encolhendo. O brilho não lava o personagem nem o chão.
-- **Tudo apoiado:** o pé pisa inteiro no chão, quem senta tem perna na frente do móvel, a mão passa inteira na frente do que segura, e o pano no colo é 3D, com dobra, inteiro na frente das pernas. Nada do fundo termina no ar. A altura do móvel é medida no modelo, não no olho.
+- **Tudo apoiado:** o pé pisa inteiro no chão, quem senta tem perna na frente do móvel, e a mão passa inteira na frente do que segura. Sem pano solto em cima ou em volta de gente. Nada do fundo termina no ar. A altura do móvel é medida no modelo, não no olho.
 - **Luz por atos:** dia na apresentação, fim de tarde quando dá errado, noite no clímax, luz quente na explicação.
 
 ## 4. Duração, ritmo e câmera
@@ -99,7 +100,9 @@ Trava: `[PACING LOCK]`
 | Uma pétala cobriu a tela inteira | nada solto a menos de 1,5 m da câmera | na prévia |
 | A cena de silêncio parecia travada | nenhuma imagem idêntica por mais de 0,4 s | na prévia |
 | O vídeo ficou com cara de 2D, duas vezes: com luz de frente e cenas empilhadas, depois com o fundo desfocado | "Profundidade em toda cena" (seção 3) | na prévia, lado a lado com um vídeo aprovado |
-| Personagens afundaram no sofá, o braço atravessou o despertador e a manta atravessou as pernas | "Tudo apoiado" (seção 3). Defeito achado numa cena é procurado em todas as cenas com a mesma peça | na prévia, ampliando pé, assento e mão |
+| Personagens afundaram no sofá, e o braço atravessou o despertador | "Tudo apoiado" (seção 3). Defeito achado numa cena é procurado em todas as cenas com a mesma peça | na prévia, ampliando pé, assento e mão |
+| As pernas cruzadas pareciam uma almofada | "Pose do corpo de verdade" (seção 2). Toda pose usada vai grande na folha | na folha de personagens |
+| O pano da família foi consertado e reprovado de novo | enfeite que a fala não pede sai na primeira reclamação | na prévia |
 | O contorno do calendário piscava | objeto fino tem contorno contínuo, inclusive de longe | na prévia |
 | A porta soava como pum | nada de rangido ou zumbido grave em pulsos | na prévia com som |
 | Dois vídeos finais na conversa, sem saber qual postar | conferir tudo antes de mandar; havendo mais de um, o certo termina em "- definitivo" | na entrega |
