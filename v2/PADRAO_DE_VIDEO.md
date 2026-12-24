@@ -121,7 +121,7 @@ Trava: `[PACING LOCK]`
 - **Duas capas:** a principal com a ação, a alternativa com outro ângulo do tema. Número ou palavra de impacto enorme em amarelo, frase em branco e etiqueta vermelha com o nome da obra, tudo entre 250 e 1670 px (a grade do perfil corta o resto).
 - **Hashtags:** 5, o limite do app do TikTok por post.
 - **Rótulo de IA:** desenho e narração sintetizada comum não precisam. Esta regra e a das hashtags foram vistas em 23/12/2026.
-- **Onde guardar:** só o vídeo final, no OneDrive (`Animezorde`, pasta `Vídeos`), sem perguntar. Capas e texto do post ficam na conversa. Nada vai para o Google Drive.
+- **Onde guardar:** o vídeo final e as duas capas (servem também para os Shorts), no OneDrive (`Animezorde`, pastas `Vídeos` e `Capas`), sem perguntar. O texto do post fica na conversa. Nada vai para o Google Drive.
 
 ## 10. Do roteiro ao "finalizar"
 
