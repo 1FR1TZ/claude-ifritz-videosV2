@@ -1,7 +1,7 @@
 # Padrão de vídeo do ANIMEZORDE V2
 
 Todo vídeo do @animezorde sai neste padrão. O texto é o mesmo no projeto do Claude e no GitHub (`v2/PADRAO_DE_VIDEO.md`).
-Última revisão: 25/12/2026, depois de "O teste do copo".
+Última revisão: 25/12/2026, depois de "O teste do copo" (com a regra do gancho para públicos diferentes).
 
 - **O que vale, em ordem:** a conversa com o dono do canal, as instruções do projeto (Prompt Mestre), este documento, o `SHORT_AI_BLUEPRINT.md` e a skill `animezorde-v2-studio`. Entre duas regras, vale a mais recente.
 - **Modelos aprovados:** "O velho que queimou a colheita" (imagem, luz, legenda e som) e "O teste do copo" (câmera, cenário e formato "como funciona"; é o ponto de partida do próximo).
@@ -72,7 +72,14 @@ Trava: `[PACING LOCK]`
 - a explicação só entra depois de uns 55%, e o clímax vai de 58 a 70 s;
 - o encerramento diz o que é fato, teoria ou lenda, dá o dado final e puxa comentário, debate ou parte 2.
 
-**Gancho para quem não conhece o anime:** começa por uma ação que se entende sozinha, e o nome da obra só vem depois dela.
+**Gancho para públicos diferentes** (regra fixa pedida pelo dono do canal em 25/12/2026; vale para ideias, ganchos e roteiros):
+
+- **A frase de abertura se entende sem conhecer o anime.** Sem nome de personagem, de golpe ou de obra, a não ser que o nome seja a própria surpresa.
+- **Ela traz uma coisa concreta e um absurdo:** objeto do dia a dia, número, perigo ou contradição. Quando couber, fala com "você". Exemplo: "Esse copo explodiu, e ninguém encostou nele."
+- **O nome da obra só entra depois** que a situação já prendeu, até uns 15 s.
+- **Cada público ganha o seu:** quem não conhece entende a situação, quem conhece por alto reconhece a obra, e o fã recebe um detalhe ou uma correção perto do fim.
+- **O final volta para quem assiste,** com uma pergunta que qualquer um responde ("já sabe qual é o seu?").
+- **Teste:** ler só a primeira frase para alguém que não vê anime. Se a pessoa perguntar "quem é esse?", refazer.
 
 **Fim seco:** corta na última palavra, com 0,15 s de respiro, sem "comenta aí". Quando couber, a última frase emenda na primeira.
 
