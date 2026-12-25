@@ -1,18 +1,18 @@
 # Padrão de vídeo do ANIMEZORDE V2
 
 Todo vídeo do @animezorde sai neste padrão. O texto é o mesmo no projeto do Claude e no GitHub (`v2/PADRAO_DE_VIDEO.md`).
-Última revisão: 24/12/2026, depois de "A corrida que quase invadiu a Área 51".
+Última revisão: 25/12/2026, depois de "O teste do copo".
 
 - **O que vale, em ordem:** a conversa com o dono do canal, as instruções do projeto (Prompt Mestre), este documento, o `SHORT_AI_BLUEPRINT.md` e a skill `animezorde-v2-studio`. Entre duas regras, vale a mais recente.
-- **Modelos aprovados:** "O velho que queimou a colheita" (imagem, luz, legenda e som) e "A corrida que quase invadiu a Área 51" (câmera e cenário; é o ponto de partida do próximo).
+- **Modelos aprovados:** "O velho que queimou a colheita" (imagem, luz, legenda e som) e "O teste do copo" (câmera, cenário e formato "como funciona"; é o ponto de partida do próximo).
 - **Nada do modelo antigo (v1) entra**, nem o repositório `claude-ifritz-videos`.
 
 ## 1. O que está travado
 
 - **As travas do dono do canal** estão nas seções 2, 3 e 4. O visual aprovado só muda se ele pedir.
 - **Proibido:** 3D realista ou escultórico, detalhe facial a mais e o que quebrar a identidade das referências.
-- **A obra se reconhece por indícios:** nome na fala e na legenda, cenário do mesmo tipo com desenho nosso, objeto genérico, cor parecida e situação contada do nosso jeito. Personagem protegido, roupa-assinatura, símbolo, fala e cena famosa não são copiados. Pessoa real com nome nunca é desenhada.
-- **Pedido de personagem "igual" ou "parecido" com o da obra:** dizer não uma vez, sem versão disfarçada, e mandar opções nossas numeradas. Se o dono do canal manda a imagem de um personagem original, ele é redesenhado no nosso boneco, seguindo a imagem de perto desde a primeira versão: contorno, cabelo, roupa e cor.
+- **A obra se reconhece por indícios:** nome na fala e na legenda, cenário do mesmo tipo com desenho nosso, objeto genérico e situação contada do nosso jeito. Personagem protegido, roupa-assinatura, símbolo, fala e cena famosa não são copiados. Pessoa real com nome nunca é desenhada.
+- **Pedido de personagem "igual" ou "parecido" com o da obra:** dizer não uma vez, sem versão disfarçada (nem só pelas cores da roupa), e mandar opções nossas numeradas. Quem representa um tipo ou personagem citado tem o mesmo sexo e papel dele; a ligação é feita pelo nome. Se o dono do canal manda a imagem de um personagem original, ele é redesenhado no nosso boneco, seguindo a imagem de perto desde a primeira versão: contorno, cabelo, roupa e cor.
 - **O elenco combina com a obra:** o papel de cada personagem (general, lutador, mestre) é o mesmo da história contada.
 
 ## 2. O boneco
@@ -72,12 +72,14 @@ Trava: `[PACING LOCK]`
 - a explicação só entra depois de uns 55%, e o clímax vai de 58 a 70 s;
 - o encerramento diz o que é fato, teoria ou lenda, dá o dado final e puxa comentário, debate ou parte 2.
 
+**Gancho para quem não conhece o anime:** começa por uma ação que se entende sozinha, e o nome da obra só vem depois dela.
+
 **Fim seco:** corta na última palavra, com 0,15 s de respiro, sem "comenta aí". Quando couber, a última frase emenda na primeira.
 
 ## 5. Legenda
 
 - Uma ou duas palavras por vez; três só quando são curtas. Números em algarismos.
-- Libre Franklin Black branca, 76 px, contorno preto de 7 px, sem caixa, sem salto e sem palavra colorida.
+- Libre Franklin Black branca, 76 px, contorno preto de 7 px, sem caixa, sem salto e sem palavra colorida. Exceção aprovada em 25/12/2026: num vídeo que compara personagens, o nome de cada um sai na cor do seu grupo.
 - Centro em 1351 px do topo (70% da altura), sempre no mesmo lugar e nunca sobre o rosto de um personagem principal.
 
 ## 6. Som
@@ -105,12 +107,14 @@ Trava: `[PACING LOCK]`
 | A barba branca parecia touca | cabelo branco leva mechas e um acessório de cor forte | na folha de personagens |
 | As pernas cruzadas pareciam uma almofada | toda pose usada vai grande na folha (seção 2) | na folha de personagens |
 | Vídeo com cara de 2D, três vezes | profundidade (seção 3) e câmera que viaja (seção 4) | na prévia, com a régua e ao lado de uma referência |
+| Braços compridos demais para alcançar o copo | braço em 3D tem o tamanho do braço do desenho; quem chega perto é o personagem, e o móvel encolhe se precisar | na prévia |
+| O cabelo novo saiu grande e foi refeito | cabelo ou roupa nova do protagonista vai em folha, com tamanho e cor, antes de entrar nas cenas | na folha de personagens |
+| Facho de luz virou véu na frente da cantora, e gota cobriu olho | nada transparente nem solto a menos de 1,5 m da câmera ou na frente do rosto | na prévia |
+| Um piscar caiu bem no susto | sem piscada em susto, grito e raiva | na prévia |
 | Olhos dobrados em quem corria | o rastro da câmera é só do cenário; quem ela acompanha fica nítido | na prévia, rosto em tamanho cheio |
 | Contorno do fundo por cima de balão e poeira, como vidro rachado | o que está na frente tapa também o contorno de trás | na prévia, ampliando |
 | Placa cortada no fim do plano | texto de cenário inteiro, com folga, porque a câmera continua andando | primeiro e último quadro da parada |
-| Uma pétala cobriu a tela | nada solto a menos de 1,5 m da câmera nem na frente do rosto principal | na prévia |
 | Personagens afundaram no sofá, e o braço atravessou o despertador | "Tudo apoiado" (seção 3) | na prévia, ampliando pé, assento e mão |
-| A capa do livro atravessou a página ao abrir | porta, livro e tampa abrem sem recuo de preparo | na prévia |
 | A cena de silêncio parecia travada, e o calendário piscava | nenhuma imagem idêntica por mais de 0,4 s; objeto fino com contorno contínuo | na prévia |
 | O pano da família foi consertado e reprovado de novo | enfeite que a fala não pede sai na primeira reclamação, e o defeito é procurado em todas as cenas com a mesma peça | na prévia |
 | A porta soava como pum, e os passos, como tiro | nada de rangido grave em pulsos nem de estalo seco | na prévia com som |
