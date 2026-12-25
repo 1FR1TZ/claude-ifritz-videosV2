@@ -1,10 +1,10 @@
 # Padrão de vídeo do ANIMEZORDE V2
 
 Todo vídeo do @animezorde sai neste padrão. O texto é o mesmo no projeto do Claude e no GitHub (`v2/PADRAO_DE_VIDEO.md`).
-Última revisão: 25/12/2026, depois de "O teste do copo" (com a regra do gancho para públicos diferentes).
+Última revisão: 25/12/2026, depois de "Três regras para sair vivo daqui".
 
 - **O que vale, em ordem:** a conversa com o dono do canal, as instruções do projeto (Prompt Mestre), este documento, o `SHORT_AI_BLUEPRINT.md` e a skill `animezorde-v2-studio`. Entre duas regras, vale a mais recente.
-- **Modelos aprovados:** "O velho que queimou a colheita" (imagem, luz, legenda e som) e "O teste do copo" (câmera, cenário e formato "como funciona"; é o ponto de partida do próximo).
+- **Modelos aprovados:** "O velho que queimou a colheita" (imagem, luz, legenda e som) e "O teste do copo" (câmera, cenário e formato "como funciona"). "Três regras para sair vivo daqui" é o ponto de partida do próximo.
 - **Nada do modelo antigo (v1) entra**, nem o repositório `claude-ifritz-videos`.
 
 ## 1. O que está travado
@@ -36,6 +36,7 @@ Travas: `[VOLUME, SOMBRA & PROFUNDIDADE]` e `[OVERLAP & LAYER LOCK - Z-ORDER]`
 - **Chão:** a silhueta do boneco projetada para o lado oposto ao sol e uma mancha de contato sob os pés.
 - **Camadas, sempre nesta ordem:** cenário 3D → sombras no chão → pernas → roupa → tronco → cabeça e rosto → braços, mãos e objetos → efeitos. Nada atravessa nem troca de lugar. Exceção: de frente e sentado, as pernas passam para a frente do tronco.
 - **Mundo:** 3D em cel-shading, contorno de nanquim contínuo e cores vivas. Só brilha o que emite luz.
+- **Estátua é objeto do cenário:** pedra talhada em blocos 3D, com quina, rachadura, musgo e pedestal. Nunca o boneco pintado de cinza.
 - **Profundidade em toda cena:** cenário nítido até o fundo, sem desfoque. Sol baixo, de trás e de lado: cada objeto tem uma face clara e outra escura, e a sombra comprida vem na direção da câmera. Câmera em ângulo e um pouco alta, para mostrar o chão e o assento. Nunca parede chapada com luz de frente.
 - **Efeito é matéria:** energia, poeira, fumaça e explosão são formas 3D sólidas, que somem encolhendo. O brilho não lava o personagem nem o chão. Facho de luz nasce estreito na lâmpada, abre no chão e some antes de chegar perto da câmera.
 - **Tudo apoiado:** o pé pisa inteiro no chão, quem senta tem perna na frente do móvel, e a mão passa inteira na frente do que segura. Sem pano solto em cima ou em volta de gente. Nada do fundo termina no ar. A altura do móvel é medida no modelo, não no olho.
@@ -57,7 +58,7 @@ Trava: `[PACING LOCK]`
 
 **Câmera que viaja** (pedido do dono do canal em 24/12/2026, com números medidos nos vídeos de referência):
 
-- Cada lugar é um cenário 3D inteiro, com chão, céu e coisas até o horizonte, e a câmera anda por dentro dele. De 10 a 12 lugares por vídeo.
+- Cada lugar é um cenário 3D inteiro, com chão, céu e coisas até o horizonte, e a câmera anda por dentro dele. De 10 a 12 lugares por vídeo, ou um lugar grande que a câmera atravessa, com três ou quatro saídas dele.
 - Todo plano começa num enquadramento e termina em outro: 1,6 vez maior ou menor, ou 40° de giro.
 - Uma viagem a cada 1,5 a 5 s, de 0,5 a 1 s cada (meia-volta: 1,4 s ou mais). Arranca e freia macio, com rastro de movimento.
 - O caminho passa rente a gente e objetos, por baixo de placa, por porta e por janela. No susto, a câmera recua enquanto a lente fecha, e o fundo cresce atrás do personagem.
@@ -120,6 +121,9 @@ Trava: `[PACING LOCK]`
 | Um piscar caiu bem no susto | sem piscada em susto, grito e raiva | na prévia |
 | Olhos dobrados em quem corria | o rastro da câmera é só do cenário; quem ela acompanha fica nítido | na prévia, rosto em tamanho cheio |
 | Contorno do fundo por cima de balão e poeira, como vidro rachado | o que está na frente tapa também o contorno de trás | na prévia, ampliando |
+| Quem corria parecia andar de ré, e outro deslizava de costas | quem se move olha para onde vai; a câmera acompanha de lado ou fica para trás, nunca gira na frente de quem corre | `tools/sentido.mjs`, do kit |
+| O tampo da mesa atravessou o corpo de quem estava atrás | personagem atrás de móvel fica inteiro depois da borda, e a borda cobre a parte de baixo | na prévia |
+| Vistos de cima, os personagens viraram tiras finas | câmera com gente em quadro desce no máximo uns 55° | na prévia |
 | Placa cortada no fim do plano | texto de cenário inteiro, com folga, porque a câmera continua andando | primeiro e último quadro da parada |
 | Personagens afundaram no sofá, e o braço atravessou o despertador | "Tudo apoiado" (seção 3) | na prévia, ampliando pé, assento e mão |
 | A cena de silêncio parecia travada, e o calendário piscava | nenhuma imagem idêntica por mais de 0,4 s; objeto fino com contorno contínuo | na prévia |
