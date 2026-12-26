@@ -1,10 +1,10 @@
 # Padrão de vídeo do ANIMEZORDE V2
 
 Todo vídeo do @animezorde sai neste padrão. O texto é o mesmo no projeto do Claude e no GitHub (`v2/PADRAO_DE_VIDEO.md`).
-Última revisão: 25/12/2026, depois de "Três regras para sair vivo daqui".
+Última revisão: 26/12/2026, depois de "O jogo que ia sumir em dois capítulos".
 
 - **O que vale, em ordem:** a conversa com o dono do canal, as instruções do projeto (Prompt Mestre), este documento, o `SHORT_AI_BLUEPRINT.md` e a skill `animezorde-v2-studio`. Entre duas regras, vale a mais recente.
-- **Modelos aprovados:** "O velho que queimou a colheita" (imagem, luz, legenda e som) e "O teste do copo" (câmera, cenário e formato "como funciona"). "Três regras para sair vivo daqui" é o ponto de partida do próximo.
+- **Modelos aprovados:** "O velho que queimou a colheita" (imagem, luz, legenda e som) e "O teste do copo" (câmera, cenário e formato "como funciona"). "O jogo que ia sumir em dois capítulos" é o ponto de partida do próximo.
 - **Nada do modelo antigo (v1) entra**, nem o repositório `claude-ifritz-videos`.
 
 ## 1. O que está travado
@@ -13,7 +13,7 @@ Todo vídeo do @animezorde sai neste padrão. O texto é o mesmo no projeto do C
 - **Proibido:** 3D realista ou escultórico, detalhe facial a mais e o que quebrar a identidade das referências.
 - **A obra se reconhece por indícios:** nome na fala e na legenda, cenário do mesmo tipo com desenho nosso, objeto genérico e situação contada do nosso jeito. Personagem protegido, roupa-assinatura, símbolo, fala e cena famosa não são copiados. Pessoa real com nome nunca é desenhada.
 - **Pedido de personagem "igual" ou "parecido" com o da obra:** dizer não uma vez, sem versão disfarçada (nem só pelas cores da roupa), e mandar opções nossas numeradas. Quem representa um tipo ou personagem citado tem o mesmo sexo e papel dele; a ligação é feita pelo nome. Se o dono do canal manda a imagem de um personagem original, ele é redesenhado no nosso boneco, seguindo a imagem de perto desde a primeira versão: contorno, cabelo, roupa e cor.
-- **O elenco combina com a obra:** o papel de cada personagem (general, lutador, mestre) é o mesmo da história contada.
+- **O elenco combina com a obra:** o papel de cada personagem (general, lutador, mestre) é o mesmo da história contada, e a criatura que inventamos é do mesmo gênero dela (dragão e mago num jogo de cartas de fantasia, não um cacto).
 
 ## 2. O boneco
 
@@ -39,7 +39,11 @@ Travas: `[VOLUME, SOMBRA & PROFUNDIDADE]` e `[OVERLAP & LAYER LOCK - Z-ORDER]`
 - **Estátua é objeto do cenário:** pedra talhada em blocos 3D, com quina, rachadura, musgo e pedestal. Nunca o boneco pintado de cinza.
 - **Profundidade em toda cena:** cenário nítido até o fundo, sem desfoque. Sol baixo, de trás e de lado: cada objeto tem uma face clara e outra escura, e a sombra comprida vem na direção da câmera. Câmera em ângulo e um pouco alta, para mostrar o chão e o assento. Nunca parede chapada com luz de frente.
 - **Efeito é matéria:** energia, poeira, fumaça e explosão são formas 3D sólidas, que somem encolhendo. O brilho não lava o personagem nem o chão. Facho de luz nasce estreito na lâmpada, abre no chão e some antes de chegar perto da câmera.
-- **Tudo apoiado:** o pé pisa inteiro no chão, quem senta tem perna na frente do móvel, e a mão passa inteira na frente do que segura. Sem pano solto em cima ou em volta de gente. Nada do fundo termina no ar. A altura do móvel é medida no modelo, não no olho.
+- **Tudo apoiado:** o pé pisa inteiro no chão, quem senta tem perna na frente do móvel, e a mão passa inteira na frente do que segura. Sem pano solto em cima ou em volta de gente. Nada do fundo termina no ar nem deixa fresta. A altura do móvel é medida no modelo, não no olho.
+- **Nada entra em nada** (pedido do dono do canal em 26/12/2026): cada coisa fica inteira na frente ou inteira atrás da outra, e quem está atrás de um móvel fica todo depois da borda.
+  - Objeto erguido fica todo acima do cabelo, com as mãos nos cantos de baixo. Objeto abraçado fica todo na frente do corpo, abaixo do queixo. Ninguém do fundo aparece cortado por ele.
+  - O que vem em quantidade (carta, envelope, folha) tem lugar próprio, em fileira, faixa ou camada, nunca posição sorteada.
+  - `tools/cruza.mjs`, do kit, mede todos os quadros. A meta é zero.
 - **Luz por atos:** dia na apresentação, fim de tarde quando dá errado, noite no clímax, luz quente na explicação.
 
 ## 4. Duração, ritmo e câmera
@@ -76,7 +80,7 @@ Trava: `[PACING LOCK]`
 **Gancho para públicos diferentes** (regra fixa pedida pelo dono do canal em 25/12/2026; vale para ideias, ganchos e roteiros):
 
 - **A frase de abertura se entende sem conhecer o anime.** Sem nome de personagem, de golpe ou de obra, a não ser que o nome seja a própria surpresa.
-- **Ela traz uma coisa concreta e um absurdo:** objeto do dia a dia, número, perigo ou contradição. Quando couber, fala com "você". Exemplo: "Esse copo explodiu, e ninguém encostou nele."
+- **Ela traz uma coisa concreta e um absurdo:** objeto do dia a dia, número, perigo ou contradição. Quando couber, fala com "você". Exemplo: "Esse copo explodiu, e ninguém encostou nele." Entre dois fatos verdadeiros, abre o de maior consequência: "Esse pedaço de papel botou a polícia de choque na rua e duas pessoas no hospital."
 - **O nome da obra só entra depois** que a situação já prendeu, até uns 15 s.
 - **Cada público ganha o seu:** quem não conhece entende a situação, quem conhece por alto reconhece a obra, e o fã recebe um detalhe ou uma correção perto do fim.
 - **O final volta para quem assiste,** com uma pergunta que qualquer um responde ("já sabe qual é o seu?").
@@ -112,24 +116,20 @@ Trava: `[PACING LOCK]`
 | O vídeo passou de 90 s, duas vezes | fazer a conta da seção 4; lista de ações ("respira, junta as mãos, agradece") gasta mais | no roteiro |
 | A roupa rasgada voltou inteira | o que rasga, quebra ou se perde continua assim até o fim, inclusive na abertura que mostra o futuro | na prévia |
 | Só um braço socava, e as mãos pularam ao se juntar | golpes seguidos alternam os braços, e cada gesto termina onde o próximo começa | na prévia |
-| A barba branca parecia touca | cabelo branco leva mechas e um acessório de cor forte | na folha de personagens |
-| As pernas cruzadas pareciam uma almofada | toda pose usada vai grande na folha (seção 2) | na folha de personagens |
+| Barba branca parecia touca, pernas cruzadas pareciam almofada e o cabelo novo saiu grande | todo cabelo, roupa, pose e criatura nova vai grande na folha, com tamanho e cor, antes de entrar nas cenas; cabelo branco leva mechas e um acessório de cor forte | na folha de personagens |
 | Vídeo com cara de 2D, três vezes | profundidade (seção 3) e câmera que viaja (seção 4) | na prévia, com a régua e ao lado de uma referência |
 | Braços compridos demais para alcançar o copo | braço em 3D tem o tamanho do braço do desenho; quem chega perto é o personagem, e o móvel encolhe se precisar | na prévia |
-| O cabelo novo saiu grande e foi refeito | cabelo ou roupa nova do protagonista vai em folha, com tamanho e cor, antes de entrar nas cenas | na folha de personagens |
 | Facho de luz virou véu na frente da cantora, e gota cobriu olho | nada transparente nem solto a menos de 1,5 m da câmera ou na frente do rosto | na prévia |
 | Um piscar caiu bem no susto | sem piscada em susto, grito e raiva | na prévia |
-| Olhos dobrados em quem corria | o rastro da câmera é só do cenário; quem ela acompanha fica nítido | na prévia, rosto em tamanho cheio |
-| Contorno do fundo por cima de balão e poeira, como vidro rachado | o que está na frente tapa também o contorno de trás | na prévia, ampliando |
+| Olhos dobrados em quem corria, e contorno do fundo por cima de balão e poeira | o rastro da câmera é só do cenário, e o que está na frente tapa também o contorno de trás | na prévia, ampliando |
 | Quem corria parecia andar de ré, e outro deslizava de costas | quem se move olha para onde vai; a câmera acompanha de lado ou fica para trás, nunca gira na frente de quem corre | `tools/sentido.mjs`, do kit |
-| O tampo da mesa atravessou o corpo de quem estava atrás | personagem atrás de móvel fica inteiro depois da borda, e a borda cobre a parte de baixo | na prévia |
 | Vistos de cima, os personagens viraram tiras finas | câmera com gente em quadro desce no máximo uns 55° | na prévia |
-| Placa cortada no fim do plano | texto de cenário inteiro, com folga, porque a câmera continua andando | primeiro e último quadro da parada |
-| Personagens afundaram no sofá, e o braço atravessou o despertador | "Tudo apoiado" (seção 3) | na prévia, ampliando pé, assento e mão |
+| Placa cortada no fim do plano, e nome da carta embaixo da legenda | texto de cenário inteiro, com folga, porque a câmera continua andando, e fora da faixa da legenda | primeiro e último quadro da parada, com a legenda |
+| Personagens afundaram no sofá, o tampo da mesa cortou um corpo, e cartas entraram na cabeça das pessoas, na gaveta e umas nas outras | "Tudo apoiado" e "Nada entra em nada" (seção 3) | `tools/cruza.mjs` antes de mandar a prévia, e ela ampliada em pé, assento, mão e cabeça |
 | A cena de silêncio parecia travada, e o calendário piscava | nenhuma imagem idêntica por mais de 0,4 s; objeto fino com contorno contínuo | na prévia |
 | O pano da família foi consertado e reprovado de novo | enfeite que a fala não pede sai na primeira reclamação, e o defeito é procurado em todas as cenas com a mesma peça | na prévia |
 | A porta soava como pum, e os passos, como tiro | nada de rangido grave em pulsos nem de estalo seco | na prévia com som |
-| A checagem dizia "tudo certo" sem ter medido ninguém | toda ferramenta diz quantas coisas mediu, e zero medido é erro | em cada checagem |
+| A checagem dizia "tudo certo" sem ter medido ninguém, ou medindo só o centro do rosto | toda ferramenta mede o contorno inteiro e diz quantas coisas mediu; zero medido é erro, e teste novo só vale se acusar a versão reprovada | em cada checagem |
 | Dois vídeos finais, sem saber qual postar | havendo mais de um, o certo termina em "- definitivo" | na entrega |
 
 ## 9. Capa, post e pastas
@@ -141,7 +141,7 @@ Trava: `[PACING LOCK]`
 
 ## 10. Do roteiro ao "finalizar"
 
-**Ordem:** roteiro em 7 itens → folha de personagens → narração → prévia inteira em 1080 × 1920 → vídeo final, idêntico à prévia aprovada. Nenhuma etapa cara começa sem a anterior aprovada. O passo a passo está na skill `animezorde-v2-studio`, com cópia pública em `1FR1TZ/claude-ifritz-videosV2`, pasta `v2/`.
+**Ordem:** roteiro em 7 itens → folha de personagens → narração → prévia inteira (720 × 1280 basta) → vídeo final em 1080 × 1920, idêntico à prévia aprovada. Nenhuma etapa cara começa sem a anterior aprovada. O passo a passo está na skill `animezorde-v2-studio`, com cópia pública em `1FR1TZ/claude-ifritz-videosV2`, pasta `v2/`.
 
 **Ao terminar um vídeo ou uma análise** (rotina pedida pelo dono do canal em 23/12/2026):
 
