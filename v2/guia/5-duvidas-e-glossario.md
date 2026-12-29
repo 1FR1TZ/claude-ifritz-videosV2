@@ -25,8 +25,11 @@ Porque ela já foi escrita para caber. Se ficou longa, corte palavras no roteiro
 **Quanto tempo leva?**
 Só o render leva de 20 a 26 minutos, com 2 núcleos e sem placa de vídeo. O resto depende da história e do tempo das aprovações.
 
-**O vídeo aprovado tem 68 segundos, e a regra é de 70 a 90. Está errado?**
-Não. A regra dos 70 segundos veio depois. Ele é modelo de imagem, ritmo e som, não de duração.
+**O vídeo modelo tem 68 segundos e usa fusão entre os planos. Está errado?**
+Não. A regra dos 70 segundos, o corte limpo e a câmera que viaja vieram depois. Ele é modelo de imagem, legenda e som. Para câmera e ritmo, olhe os vídeos mais novos.
+
+**Posso abrir e estudar os vídeos já finalizados?**
+Pode. Os dez estão inteiros na skill, com cenas, trilha e narração. Publicar com essas peças em outro lugar precisa ser combinado com o dono do canal.
 
 **Isso garante monetização?**
 Não. O programa de recompensas do TikTok pede vídeo original com mais de um minuto, mas isso é só o mínimo. Confira as regras vigentes, inclusive a de rótulo para conteúdo feito com IA, antes de publicar.
@@ -50,11 +53,12 @@ O mais recente. Se a data não ajuda, a ordem é: o que o dono do canal disser, 
 
 | Mensagem | O que significa | O que fazer |
 |---|---|---|
-| `kits Kenney completos não encontrados` | A skill está fora do repositório e só trouxe os 13 modelos do vídeo aprovado | Passe a pasta dos kits no fim do comando: `bash kit/setup.sh ~/shorts-v2/<nome> <repositório>/v2/assets/kenney` |
+| `kits Kenney completos não encontrados` | A skill está fora do repositório e só trouxe os modelos dos vídeos já feitos | Passe a pasta dos kits no fim do comando: `bash kit/setup.sh ~/shorts-v2/<nome> <repositório>/v2/assets/kenney` |
 | `já tem um projeto` | Já existe um vídeo nessa pasta | Use outro nome |
 | `instale o Playwright` | Falta o navegador que desenha os quadros | Na pasta do projeto: `npm i playwright` e `npx playwright install --with-deps chromium` |
 | `instale: pip install …` | Faltam bibliotecas do Python | Rode o comando que aparece. No WSL e em servidores, troque `opencv-python` por `opencv-python-headless` |
 | `expressão desconhecida` ou `personagem desconhecido` | O nome não existe no elenco | Veja os nomes válidos no [banco de peças](../skill/animezorde-v2-studio/references/banco-de-pecas.md) |
+| `sem web/cruza.js` | A checagem de peças atravessadas ainda não sabe o que medir neste vídeo | Peça ao Claude para escrever o `web/cruza.js` junto com as cenas |
 | `404 (Not Found)` ou `GPU stall` durante o render | Avisos do navegador, sem efeito no vídeo | Nada. Se terminou com `DONE`, deu certo |
 | `INCOMPLETO: … quadros` | O render parou no meio | Rode `bash render_tudo.sh` de novo: ele continua |
 | `frames/ já passou pelo dissolve.py` | Os quadros já receberam as fusões | Para refazer tudo: `bash render_tudo.sh --limpo` |
@@ -77,12 +81,13 @@ O mais recente. Se a data não ajuda, a ordem é: o que o dono do canal disser, 
 - **Asset ou prop:** qualquer peça pronta, como uma casa, uma tocha ou um barco.
 
 ### Ritmo
-- **Plano:** um trecho contínuo de câmera. O vídeo aprovado tem 39.
+- **Plano:** um trecho contínuo de câmera. O vídeo modelo tem 39.
+- **Câmera que viaja:** a câmera atravessa o cenário 3D, de um enquadramento a outro, sem cortar.
 - **Pose-chave:** a posição que conta a história. Ela fica parada de 0,6 a 1,2 s.
 - **Idle:** o movimento mínimo de quem está parado, como respirar e piscar.
 - **Ease-in e ease-out:** começar e terminar o movimento devagar.
-- **Fusão:** um plano se mistura ao outro por 8 quadros.
-- **Corte seco:** a troca instantânea. No v2, só na abertura e no clímax.
+- **Corte limpo (ou seco):** a troca instantânea. No v2, serve para mudar de lugar ou para a piada.
+- **Fusão:** um plano se mistura ao outro. Só o vídeo modelo usa.
 - **Micro-virada:** a mudança que renova a atenção a cada 8 a 12 s.
 
 ### Roteiro

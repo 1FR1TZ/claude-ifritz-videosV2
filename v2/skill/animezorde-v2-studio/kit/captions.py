@@ -11,14 +11,15 @@ De onde vêm os tempos:
 A voz entra 0,1 s depois da imagem (mix.py), e a legenda acompanha.
 Números: por extenso na fala, em algarismos na tela a partir de 10 ("noventa e dois" -> 92, "duzentos e vinte milhões" -> 220 milhões).
 Ajustes à mão, só quando a quebra automática ficar ruim: work/legenda_fixa.json = { "começo da frase": [palavras por bloco, ...] }.
+Nome ou número que sai errado na tela: work/legenda_numeros.json = [["forma falada", "forma na tela"], ...].
 """
 import json, os, re
 
-DELAY, FPS, SIZE, CENTRO, CONTORNO = 0.1, 30, 108, 1351, 7   # 108 no libass = corpo de 76 px (ele mede pela altura da linha)
+DELAY, FPS, SIZE, CENTRO, CONTORNO = (float(open('work/atraso.txt').read()) if os.path.exists('work/atraso.txt') else 0.1), 30, 108, 1351, 7   # 108 no libass = corpo de 76 px (ele mede pela altura da linha)
 N = int(re.search(r'export const N\s*=\s*(\d+)', open('web/story.js', encoding='utf-8').read()).group(1))
 FRACAS = set('o a os as e é de do da dos das na no um uma que pra pro em se num ele por'.split())   # não fecham bloco
-NUM = []   # exceções: ("forma falada", "forma na tela"), ex.: ("uns seis reais", "≈ R$ 6")
-JUNTAS = {('demon', 'slayer'), ('estúdio', 'ghibli')}   # nomes que não se partem
+NUM = [tuple(x) for x in json.load(open('work/legenda_numeros.json', encoding='utf-8'))] if os.path.exists('work/legenda_numeros.json') else []   # exceções deste vídeo: [["forma falada", "forma na tela"], ...], ex.: ["uns seis reais", "≈ R$ 6"], ["mil dias", "1.000 dias"]
+JUNTAS = {('akira', 'slide'), ('tartarugas', 'ninja'), ('star', 'wars'), ('demon', 'slayer'), ('estúdio', 'ghibli'), ('dragon', 'ball'), ('one', 'piece'), ('solo', 'leveling'), ('death', 'note'), ('jujutsu', 'kaisen'), ('chainsaw', 'man'), ('black', 'clover'), ('sailor', 'moon'), ('pretty', 'cure'), ('blue', 'lock'), ('spy', 'family')}   # nomes que não se partem
 
 # ---------- números falados -> algarismos ----------
 _U = {'zero': 0, 'um': 1, 'uma': 1, 'dois': 2, 'duas': 2, 'três': 3, 'tres': 3, 'quatro': 4, 'cinco': 5, 'seis': 6, 'sete': 7, 'oito': 8,
@@ -108,10 +109,13 @@ for texto, t in frases():
         cortes.reverse()
     for a, b in cortes: blocos.append([' '.join(x[0] for x in u[a:b]), u[a][1] + DELAY, u[b - 1][2] + DELAY])
 
+NOMES = json.load(open('work/legenda_nomes.json', encoding='utf-8')) if os.path.exists('work/legenda_nomes.json') else {}   # só neste vídeo: nome de personagem na cor do tipo
 ts = lambda x: f'{int(x // 3600)}:{int(x % 3600 // 60):02d}:{x % 60:05.2f}'
 ev = []
 for i, (s, a, b) in enumerate(blocos):
     a = max(0, a - 0.03); prox = blocos[i + 1][1] - 0.03 if i + 1 < len(blocos) else N / FPS; fim = prox if prox - b < 0.34 else b + 0.16
+    s = s.replace('Não Não Olhe', 'Não! Não Olhe!')
+    for nome, c in NOMES.items(): s = re.sub(rf'\b{nome}\b', lambda m: f'{{\\c&H{c[5:7]}{c[3:5]}{c[1:3]}&}}{m.group(0)}{{\\c&HFFFFFF&}}', s)
     ev.append(f'Dialogue: 0,{ts(a)},{ts(min(fim, N / FPS))},Cap,,0,0,0,,{{\\an5\\pos(540,{CENTRO})}}{s}')
 open('work/subs.ass', 'w', encoding='utf-8').write(f"""[Script Info]
 ScriptType: v4.00+

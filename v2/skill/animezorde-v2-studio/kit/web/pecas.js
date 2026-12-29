@@ -1,0 +1,12 @@
+// Peças de cenário usadas em mais de um lugar desta história.
+import { THREE, toon, add, mesh } from './engine.js';
+import { COR } from './base.js';
+const _M = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3();
+/** muitas cópias de uma peça: pos(i) devolve [x, y, z, escala | [sx, sy, sz], giroY, giroX, giroZ, cor] */
+export const inst = (parent, g, m, n, pos, sombra = false) => { const I = new THREE.InstancedMesh(g, m, n); poe(I, n, pos); I.castShadow = I.receiveShadow = sombra; I.frustumCulled = false; parent.add(I); return I; };
+/** refaz as posições de um inst() */
+export const poe = (I, n, pos) => { let c = 0; for (let i = 0; i < n; i++) { const r = pos(i); if (!r) continue; _p.set(r[0], r[1], r[2]); _e.set(r[5] ?? 0, r[4] ?? 0, r[6] ?? 0); _q.setFromEuler(_e); Array.isArray(r[3]) ? _s.set(...r[3]) : _s.setScalar(r[3]); _M.compose(_p, _q, _s); I.setMatrixAt(c, _M); if (r[7]) I.setColorAt(c, COR(r[7])); c++; } I.count = c; I.instanceMatrix.needsUpdate = true; if (I.instanceColor) I.instanceColor.needsUpdate = true; };
+export const BOLA = new THREE.IcosahedronGeometry(1, 2), BOLINHA = new THREE.IcosahedronGeometry(1, 1);
+/** pico facetado, com neve em zigue-zague no alto; y0 = altura da base */
+export const pico = (parent, x, z, w, h, sem, y0 = -16) => { let g = new THREE.ConeGeometry(1, 1, 12, 6); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i) + 0.5, an = Math.atan2(p.getZ(i), p.getX(i)); if (y < 0.99) { const k = 1 + 0.24 * Math.sin(an * 3 + sem * 5 + y * 3) + 0.13 * Math.sin(an * 5 + sem * 2 - y * 5); p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); p.setY(i, y - 0.5 + (y > 0.02 ? 0.05 * Math.sin(an * 4 + sem * 3 + y * 9) : 0)); } }
+  g = g.toNonIndexed(); g.computeVertexNormals(); const q = g.attributes.position, c = new Float32Array(q.count * 3), A = COR('#ffffff'), B = [COR('#5a62b4'), COR('#4a4f9e')]; for (let i = 0; i < q.count; i += 3) { const y = (q.getY(i) + q.getY(i + 1) + q.getY(i + 2)) / 3 + 0.5, an = Math.atan2(q.getZ(i) + q.getZ(i + 1) + q.getZ(i + 2), q.getX(i) + q.getX(i + 1) + q.getX(i + 2)), t = y > 0.5 + 0.13 * Math.sin(an * 5 + sem * 2) ? A : B[(i / 3) % 2]; for (let k = 0; k < 3; k++) c.set([t.r, t.g, t.b], (i + k) * 3); } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); const m = mesh(g, toon('#ffffff', { vertexColors: true }), false); m.scale.set(w, h, w * 0.75); add(parent, m, x, h / 2 + y0, z, sem); return m; };

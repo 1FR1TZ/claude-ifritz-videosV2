@@ -12,12 +12,19 @@ Está chegando agora? Vá direto para o **[guia, parte 1: Comece aqui](guia/1-co
 | [4. Usar em outro canal](guia/4-usar-em-outro-canal.md) | o que trocar e o que manter |
 | [5. Dúvidas e glossário](guia/5-duvidas-e-glossario.md) | perguntas comuns, erros e termos |
 
-## Modelo aprovado
+## Vídeos prontos
+
+| Arquivo | O que é |
+|---|---|
+| [`kit/videos/LEIA-ME.md`](skill/animezorde-v2-studio/kit/videos/LEIA-ME.md) | os dez vídeos de anime já finalizados: o que há em cada um e o comando para reabrir |
+| [cenários](skill/animezorde-v2-studio/kit/videos/akira-slide/cenarios.jpg) e [elenco](skill/animezorde-v2-studio/kit/videos/akira-slide/elenco.jpg) do mais novo | "Akira Slide", ponto de partida do próximo |
+
+## Vídeo modelo (22/12/2026)
 
 | Arquivo | O que é |
 |---|---|
 | [`modelo/o-velho-que-queimou-a-colheita.mp4`](modelo/o-velho-que-queimou-a-colheita.mp4?raw=true) | o vídeo aprovado, em 720×1280 (o link baixa o arquivo) |
-| [`modelo/plano-a-plano.md`](modelo/plano-a-plano.md) | os 39 planos: fala, cena, luz e câmera |
+| [`modelo/plano-a-plano.md`](modelo/plano-a-plano.md) | os 39 planos: fala, cena, luz e câmera. O corte em fusão dele não se usa mais |
 | [quadros](skill/animezorde-v2-studio/references/modelo-aprovado/quadros.jpg) e [elenco](skill/animezorde-v2-studio/references/modelo-aprovado/elenco.jpg) | as imagens que servem de comparação |
 
 ## Regras (para o Claude e para quem quer o detalhe)
@@ -43,7 +50,7 @@ Está chegando agora? Vá direto para o **[guia, parte 1: Comece aqui](guia/1-co
 
 1. O que o dono do canal disser na conversa.
 2. O `PROMPT_MESTRE.md`.
-3. O `PADRAO_DE_VIDEO.md`: as travas e o vídeo aprovado.
+3. O `PADRAO_DE_VIDEO.md`: as travas e os vídeos aprovados.
 4. O `SHORT_AI_BLUEPRINT.md`.
 5. A skill.
 
@@ -56,9 +63,9 @@ Entre duas regras, vale a mais recente. Em dúvida de ritmo, corte, retenção o
 3. Gere o pacote de novo, a partir da raiz do repositório:
 
    ```bash
-   cd v2/skill && rm -f ../animezorde-v2-studio.skill && zip -qr ../animezorde-v2-studio.skill animezorde-v2-studio -x '*__pycache__*'
+   cd v2/skill && rm -f ../animezorde-v2-studio.skill && zip -qrD ../animezorde-v2-studio.skill animezorde-v2-studio -x '*__pycache__*'
    ```
 
-4. Vídeo novo entra em `v2/videos/NN-nome/`, com roteiro, cenas, som, capas e texto do post.
+4. Vídeo finalizado entra na própria skill, num arquivo só: `python3 kit/video.py guarda <pasta do projeto> <nome>`. A skill aceita no máximo 200 arquivos e 30 MB sem compressão, e o `conferir.py` mede os dois.
 
 As skills `animated-short-studio` e `cartoon-audio-short` são do modelo antigo e não entram aqui.

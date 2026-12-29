@@ -2,8 +2,8 @@
 # Cria um projeto de vídeo do ANIMEZORDE V2. Ele já nasce com o VÍDEO APROVADO COMO MODELO montado (22/12/2026), pronto para renderizar:
 # serve para ver o padrão funcionando e como ponto de partida do vídeo novo.
 # uso: bash kit/setup.sh ~/shorts-v2/<slug> [pasta_dos_kits_kenney]
-#   kits Kenney:  v2/assets/kenney do repositório, ou ~/shorts-v2/assets; sem eles, vão os 13 modelos do vídeo aprovado
-#   fontes (no kit, todas OFL): Libre Franklin Black (legenda), Anton e Poppins Bold (capas)
+#   kits Kenney:  v2/assets/kenney do repositório, ou ~/shorts-v2/assets; sem eles, vão os modelos usados nos vídeos já feitos
+#   fontes (no kit, todas OFL): Libre Franklin Black (legenda), Anton e Poppins Bold (capas), Potta One (placa pintada a pincel)
 # Precisa de: Node 22+, Python 3 (numpy, scipy, soundfile, pillow, opencv-python), ffmpeg com libass, Playwright e Chrome/Chromium.
 set -e
 KIT="$(cd "$(dirname "$0")" && pwd)"
@@ -15,9 +15,11 @@ mkdir -p "$DST"/{work,frames,stills,out,final,fonts}; DST="$(cd "$DST" && pwd)"
 cp -r "$KIT"/web "$KIT"/tools "$KIT"/vozes "$DST"/
 cp "$KIT"/*.py "$KIT"/*.mjs "$KIT"/finish.sh "$KIT"/render_tudo.sh "$DST"/
 cp "$KIT"/fonts/* "$DST"/fonts/
+mkdir -p "$HOME"/shorts-v2/_cenas && cp -n "$KIT"/cenas/*.npz "$HOME"/shorts-v2/_cenas/ 2>/dev/null || true   # planos dos vídeos já finalizados (dup_scenes.py)
+mkdir -p "$DST"/web/fontes && cp "$KIT"/fonts/{Poppins-Bold.ttf,Anton-Regular.ttf,PottaOne.woff2} "$DST"/web/fontes/   # texto desenhado nas telas de celular (web/telas.js) e nas placas
 cp "$KIT"/RODADAS_modelo.md "$DST"/work/RODADAS.md
 if [ -d "$ASSETS/kenney-nature" ]; then ln -sfn "$(cd "$ASSETS" && pwd)" "$DST"/web/assets
-else cp -r "$KIT"/assets-min "$DST"/web/assets; echo "aviso: kits Kenney completos não encontrados; o projeto ficou só com os modelos do vídeo aprovado"; fi
+else mkdir -p "$DST"/web/assets && tar xzf "$KIT"/assets-min.tar.gz -C "$DST"/web/assets; echo "aviso: kits Kenney completos não encontrados; o projeto ficou só com os modelos usados nos vídeos já feitos"; fi
 # dados do vídeo aprovado: roteiro, voz-guia, tempos e quebras de legenda
 cp "$KIT"/exemplo/roteiro.txt "$DST"/roteiro.txt; cp "$KIT"/exemplo/{voz,phrases,legenda_fixa}.json "$DST"/work/
 ffmpeg -y -v error -i "$KIT"/exemplo/voz_guia.ogg -ac 1 -ar 48000 "$DST"/voice.wav

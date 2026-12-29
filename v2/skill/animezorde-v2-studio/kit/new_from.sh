@@ -10,8 +10,9 @@ KIT="$(cd "$(dirname "$0")" && pwd)"; SRC="$1"; DST="$2"
 mkdir -p "$DST"
 for f in "$SRC"/* "$SRC"/.[!.]*; do
   [ -e "$f" ] || [ -L "$f" ] || continue
-  case "$(basename "$f")" in frames*|stills|out|final|work|voice*|*.wav|*.mp3|*.log|__pycache__|_orig|_antes|web_*) continue;; esac
+  case "$(basename "$f")" in frames*|meia*|previa*|entrega|stills|out|final|work|guardado|baixa|t|t[0-9]*|trecho.txt|voice*|*.wav|*.mp3|*.log|__pycache__|_orig|_antes|web_*) continue;; esac
   cp -a "$f" "$DST"/
 done
+rm -f "$DST"/web/cruza.js   # o que o tools/cruza.mjs mede é de cada vídeo: herdado, ele mede as coisas do vídeo anterior
 bash "$KIT"/update_tools.sh "$DST"
-echo "projeto novo: $DST (troque web/story.js, os cenários de web/world.js, os cartões e roupas da história, o audio.py e o roteiro.txt)"
+echo "projeto novo: $DST (troque web/story.js, os cenários de web/world.js, os cartões e roupas da história, o audio.py e o roteiro.txt; escreva um web/cruza.js para este vídeo)"

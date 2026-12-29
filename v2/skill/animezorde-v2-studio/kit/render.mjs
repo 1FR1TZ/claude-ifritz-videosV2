@@ -17,8 +17,10 @@ fs.mkdirSync(out, { recursive: true });
 const b = await chromium.launch({ ...(chrome() ? { executablePath: chrome() } : {}), args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--use-gl=angle'] });
 const pg = await b.newPage({ viewport: { width: 540, height: 960 } });
 pg.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text()); });
+pg.on('response', r => { if (r.status() === 404) console.log('[404]', r.url().replace(/.*\/web/, '')); });
 pg.on('pageerror', e => { console.log('[pageerror]', e.message); process.exit(1); });
 if (process.env.SCALE) await pg.addInitScript((s) => { window.SCALE = Number(s); }, process.env.SCALE);
+if (process.env.INIT) await pg.addInitScript((o) => Object.assign(window, JSON.parse(o)), process.env.INIT); // qualquer variável de window: INIT='{"VIL":"vil2"}'
 if (process.env.NOMB) await pg.addInitScript(() => { window.NOMB = true; });
 if (process.env.LIGHTOVR) await pg.addInitScript((s) => { window.LIGHTOVR = s; }, process.env.LIGHTOVR);
 if (process.env.NOHUD) await pg.addInitScript(() => { window.NOHUD = true; });

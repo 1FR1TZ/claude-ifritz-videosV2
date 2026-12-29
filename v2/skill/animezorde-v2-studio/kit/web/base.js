@@ -19,14 +19,15 @@ export const pincel = (key, base, cores, o = {}) => ctex('pc-' + key, o.w ?? 512
 export const ceu = (parent, key, o) => {
   const t = ctex('ceu-' + key, 2048, 1024, (g, r) => {
     const gr = g.createLinearGradient(0, 0, 0, 1024); o.grad.forEach(([p, c]) => gr.addColorStop(p, c)); g.fillStyle = gr; g.fillRect(0, 0, 2048, 1024); g.lineCap = 'round';
-    for (let i = 0; i < 260; i++) { const y = r() * 540, x = r() * 2048, l = 120 + r() * 420; g.globalAlpha = 0.05 + 0.07 * r(); g.strokeStyle = r() < 0.5 ? '#ffffff' : (o.traco ?? '#2a2a6a'); g.lineWidth = 6 + 22 * r(); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l / 2, y + (r() - 0.5) * 26, x + l, y + (r() - 0.5) * 12); g.stroke(); }
+    for (let i = 0; i < 260; i++) { const y = r() * 540, x = r() * 2048, l = 120 + r() * 420; g.globalAlpha = 0.05 + 0.07 * r(); g.strokeStyle = r() < 0.5 ? '#ffffff' : (o.traco ?? '#2a2a6a'); g.lineWidth = 6 + 22 * r(); const ym = y + (r() - 0.5) * 26, yf = y + (r() - 0.5) * 12;
+      for (const d of [0, -2048]) if (!d || x + l > 2030) { g.beginPath(); g.moveTo(x + d, y); g.quadraticCurveTo(x + d + l / 2, ym, x + d + l, yf); g.stroke(); } }   // o risco que passa da ponta continua do outro lado: a textura dá a volta no céu
     g.globalAlpha = 1;
-    if (o.estrelas) for (let i = 0; i < o.estrelas; i++) { const x = r() * 2048, y = r() ** 1.3 * 480, s = 1 + 2.4 * r() ** 3; g.globalAlpha = 0.4 + 0.6 * r(); g.fillStyle = r() < 0.2 ? '#ffe9b0' : '#ffffff'; g.beginPath(); g.arc(x, y, s, 0, 7); g.fill(); }
+    if (o.estrelas) for (let i = 0; i < o.estrelas; i++) { const x = r() * 2048, y = r() ** 1.3 * 480, s = 1 + 2.4 * r() ** 3; g.globalAlpha = 0.4 + 0.6 * r(); g.fillStyle = r() < 0.2 ? '#ffe9b0' : '#ffffff'; for (const d of [0, x < 4 ? 2048 : -2048]) { g.beginPath(); g.arc(x + d, y, s, 0, 7); g.fill(); } }
     g.globalAlpha = 1;
-    const nuv = (cx, cy, s, [luz, meio, sombra], tinta) => { const B = []; const n = 9; for (let i = 0; i < n; i++) { const u = i / (n - 1) - 0.5; B.push([cx + u * 300 * s, cy - (0.25 - u * u) * 190 * s * (0.6 + 0.7 * r()), (34 + 34 * r()) * s * (1.25 - Math.abs(u) * 1.2)]); }
+    const nuv = (cx, cy, s, [luz, meio, sombra], tinta, igual) => { let B = []; const n = 9; for (let i = 0; i < n; i++) { const u = i / (n - 1) - 0.5; B.push([cx + u * 300 * s, cy - (0.25 - u * u) * 190 * s * (0.6 + 0.7 * r()), (34 + 34 * r()) * s * (1.25 - Math.abs(u) * 1.2)]); } if (igual) B = igual.B.map(([x, y, q]) => [x + cx - igual.cx, y, q]);
       const forma = (dx, dy, k) => { g.beginPath(); for (const [x, y, q] of B) { g.moveTo(x + dx + q * k, y + dy); g.arc(x + dx, y + dy, q * k, 0, 7); } };
-      g.save(); g.beginPath(); g.rect(0, 0, 2048, cy + 9 * s); g.clip(); forma(0, 0, 1.045); g.fillStyle = tinta; g.fill(); forma(0, 0, 1); g.fillStyle = sombra; g.fill(); forma(-5 * s, -9 * s, 0.86); g.fillStyle = meio; g.fill(); forma(-10 * s, -18 * s, 0.6); g.fillStyle = luz; g.fill(); g.restore(); };
-    for (const [u, v, s0] of o.nuvens ?? []) for (const w of [0, -1, 1]) if (Math.abs(u + w - 0.5) < 0.75) nuv((u + w) * 2048, (0.5 - (0.5 - v) * 0.8) * 1024, s0 * 0.34, o.corNuvem, o.tintaNuvem ?? 'rgba(60,40,80,0.45)');
+      g.save(); g.beginPath(); g.rect(0, 0, 2048, cy + 9 * s); g.clip(); forma(0, 0, 1.045); g.fillStyle = tinta; g.fill(); forma(0, 0, 1); g.fillStyle = sombra; g.fill(); forma(-5 * s, -9 * s, 0.86); g.fillStyle = meio; g.fill(); forma(-10 * s, -18 * s, 0.6); g.fillStyle = luz; g.fill(); g.restore(); return { B, cx }; };
+    for (const [u, v, s0] of o.nuvens ?? []) { let ig = null; for (const w of [0, -1, 1]) if (Math.abs(u + w - 0.5) < 0.75) ig = nuv((u + w) * 2048, (0.5 - (0.5 - v) * 0.8) * 1024, s0 * 0.34, o.corNuvem, o.tintaNuvem ?? 'rgba(60,40,80,0.45)', ig); }
   });
   const m = mesh(new THREE.SphereGeometry(o.r ?? 430, 40, 24), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, fog: false, depthWrite: false }), false); m.userData.noInk = true; m.renderOrder = -10; parent.add(m); return m;
 };

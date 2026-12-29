@@ -3,8 +3,8 @@
 uso: python3 tools/saltos.py [primeiro] [último]     (lê frames/ e os `a:` de SHOTS em web/story.js)"""
 import os, sys
 import cv2, numpy as np
-from _planos import planos
-N, L, _ = planos(); cortes = {p['a'] + k for p in L for k in range(9)}   # a troca e os 8 quadros de fusão
+from _planos import corte_limpo, planos
+N, L, _ = planos(); cortes = {p['a'] + k for p in L for k in range(1 if corte_limpo() else 9)}   # o quadro da troca (e os 8 da fusão, em vídeo antigo)
 a = int(sys.argv[1]) if len(sys.argv) > 1 else 0; b = int(sys.argv[2]) if len(sys.argv) > 2 else N; ant = None; D = []
 for f in range(a, b):
     q = f'frames/f{f:04d}.jpg'

@@ -17,13 +17,13 @@ O método serve para qualquer canal de histórias curtas: anime, história, ciê
 | [`cover_lib.py`](../skill/animezorde-v2-studio/kit/tools/cover_lib.py) | cores e fonte da capa |
 | elenco | cores, roupas e acessórios dos seus personagens |
 
-**Trocou a voz? Meça a velocidade.** A Puck fala cerca de 170 palavras por minuto, e é daí que saem as 200 a 240 palavras. Para outra voz, grave um texto de umas 200 palavras e faça a conta: palavras ÷ segundos × 60.
+**Trocou a voz? Meça a velocidade.** A Puck gasta 0,32 s por palavra mais 0,65 s de pausa por frase, e é daí que saem as 200 a 225 palavras em até 26 frases. Para outra voz, grave um texto de umas 200 palavras e veja quantos segundos ele leva.
 
 **A skill precisa de um nome só dela.** O `name:` no topo do `SKILL.md` tem de ser igual ao nome da pasta: letras minúsculas, números e hífen. Depois, compacte a pasta inteira:
 
 ```bash
 cd v2/skill
-zip -qr ../minha-skill.skill minha-skill
+zip -qrD ../minha-skill.skill minha-skill
 ```
 
 O jeito mais fácil é pedir ao próprio Claude, dentro do seu Project:
@@ -37,11 +37,11 @@ Mostre o que vai mudar antes de alterar.
 
 São as peças que mais pesam no resultado:
 
-1. **A primeira frase.** Ação absurda, concreta e completa nos primeiros 2 segundos.
+1. **A primeira frase.** Concreta, absurda e clara para quem nunca viu a obra.
 2. **A virada perto dos 22 segundos** e a explicação só depois da metade.
-3. **Um plano a cada 1,5 a 2 segundos**, com a imagem entrando na palavra que ela mostra.
+3. **A câmera viaja** por dentro do cenário a cada 1,5 a 5 segundos, com a imagem entrando na palavra que ela mostra.
 4. **Pose firme.** O personagem para de 0,6 a 1,2 s, e só uma ou duas partes se mexem por vez.
-5. **Câmera que não para**, mas também não corre.
+5. **Boneco com volume**, que gira de verdade e pisa no chão, com sombra.
 6. **Legenda de uma ou duas palavras**, sempre no mesmo lugar.
 7. **Voz na frente de tudo.**
 8. **Fim seco**, na última palavra.

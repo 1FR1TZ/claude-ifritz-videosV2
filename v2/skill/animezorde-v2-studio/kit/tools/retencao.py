@@ -15,7 +15,7 @@ from _planos import planos
 if len(sys.argv) < 3:
     print(__doc__); sys.exit(1)
 MP4, SRC = sys.argv[1], sys.argv[2]
-DELAY = 0.1
+DELAY = float(open('work/atraso.txt').read()) if os.path.exists('work/atraso.txt') else 0.1
 if os.path.exists(SRC):
     pts = [tuple(float(x) for x in re.split(r'[,;\t]', l.strip())[:2]) for l in open(SRC) if re.match(r'\s*[\d.]', l)]
 else:

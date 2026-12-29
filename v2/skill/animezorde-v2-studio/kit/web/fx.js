@@ -206,7 +206,7 @@ export const poeira = (pr, o = {}) => ({ key: `fx|po|${Math.round(pr * 50)}|${o.
     for (const lado of [-1, 1]) for (let i = 0; i < 6; i++) { const d = 80 + sp * (100 + 80 * i), r = (60 + 16 * i) * (0.45 + 0.75 * sp); bolas.push([800 + lado * d, chao - r * 0.7 - 10 * i * sp, r]); }
     nuvem(pp ?? p, bolas, o.cor ?? '#ddd0b2', 6);
   });
-  for (let i = 0; i < 8; i++) { const lado = i % 2 ? 1 : -1, tt = pr * 1.4, x = 800 + lado * (60 + 520 * tt * (0.6 + 0.4 * rn(i))), y = chao - 420 * tt * (0.5 + 0.5 * rn(i + 3)) + 600 * tt * tt; if (y < chao + 10) p.ell(x, y, 9, 7, '#7a6a58', 4); }
+  for (let i = 0; i < 8; i++) { const lado = i % 2 ? 1 : -1, tt = pr * 1.4, x = 800 + lado * (60 + 520 * tt * (0.6 + 0.4 * rn(i))), y = chao - 420 * tt * (0.5 + 0.5 * rn(i + 3)) + 600 * tt * tt; if (y < chao + 10) p.ell(x, y, 9, 7, o.cor === '#ffffff' ? '#ffffff' : '#7a6a58', 4); }   // na neve, os grãos também são brancos
 } });
 /** estrela de impacto de mangá (soco, chute, batida): aparece com exagero e some. o: { cor, semente } (~0,4 s = 12 quadros) */
 export const impacto = (pr, o = {}) => ({ key: `fx|im|${Math.round(pr * 40)}|${o.cor ?? ''}|${o.semente ?? 0}`, dw: 1100, dh: 1100, res: 0.65, draw: (p, g) => {

@@ -8,20 +8,20 @@ Parte automática (gera out/revisao.md, o laudo):
   música e efeitos em relação à voz · legenda (números por extenso, palavras por bloco, atraso, fonte) · planos, cortes
   secos fora da abertura e do clímax, e push 0 no story.js · tamanho do roteiro e duração de cada bloco (micro-viradas a
   cada 8 a 12 s) · capas, texto do post e nomes de arquivo da entrega · imagem (lookmatch) · layout e trava de ritmo
-  (--layout roda o qa_layout e o ritmo, leva ~1 a 2 min).
+  (--layout roda o qa_layout, o cruza, o sentido e o ritmo, leva ~1 a 3 min).
 Parte visual (folhas em stills/revisao/ para olhar família por família):
-  frase × imagem (um quadro no meio de cada frase) e teste de celular (quadros no tamanho de uma tela de celular).
+  frase × imagem (um quadro no meio de cada frase), teste de celular (quadros no tamanho de uma tela de celular) e folhas densas (o vídeo inteiro, um quadro a cada 8).
 O laudo termina com as 9 perguntas das famílias A a I para a revisão visual. Veredito: "pronto para subir" só sem
 nenhum vermelho; amarelo é ponto de atenção, que o usuário decide.
 """
 import glob, json, os, re, subprocess, sys, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from _planos import corte_livre, planos
+from _planos import camera_viaja, corte_limpo, corte_livre, planos
 
 VERDE, AMARELO, VERMELHO = 'verde', 'amarelo', 'vermelho'
 ICON = {VERDE: '🟢', AMARELO: '🟡', VERMELHO: '🔴'}
-DELAY = 0.1
+DELAY = float(open('work/atraso.txt').read()) if os.path.exists('work/atraso.txt') else 0.1
 NUMEROS = {'DEZ', 'ONZE', 'DOZE', 'TREZE', 'CATORZE', 'QUATORZE', 'QUINZE', 'DEZESSEIS', 'DEZESSETE', 'DEZOITO',
            'DEZENOVE', 'VINTE', 'TRINTA', 'QUARENTA', 'CINQUENTA', 'SESSENTA', 'SETENTA', 'OITENTA', 'NOVENTA',
            'CEM', 'CENTO', 'DUZENTOS', 'TREZENTOS', 'QUATROCENTOS', 'QUINHENTOS', 'SEISCENTOS', 'SETECENTOS',
@@ -35,7 +35,7 @@ if not args or args[0].startswith('--'):
     print(__doc__); sys.exit(1)
 MP4 = args[0]
 ENTREGA = args[args.index('--entrega') + 1] if '--entrega' in args else ('final' if os.path.isdir('final') else 'entrega')
-TITULO = os.path.splitext(os.path.basename(MP4))[0]
+TITULO = re.sub(r' - definitiv[oa]$', '', os.path.splitext(os.path.basename(MP4))[0])   # capas e texto não levam o ' - definitivo' do vídeo
 itens = []   # (família, item, estado, detalhe)
 
 
@@ -71,6 +71,7 @@ if T is None:
     print('não achei o vídeo', MP4); sys.exit(1)
 P = json.load(open('work/phrases.json', encoding='utf-8'))['phrases'] if os.path.exists('work/phrases.json') else []
 story = open('web/story.js', encoding='utf-8').read() if os.path.exists('web/story.js') else ''
+VIAJA = bool(story) and camera_viaja()   # a câmera atravessa os cenários: vale a régua de movimento, e não a conta de planos
 
 # ---- duração e segurada (E, H) ----
 if P:
@@ -151,12 +152,20 @@ if os.path.exists('work/subs.ass'):
         d = ev[0][0] - P[0]['start']
         add('E', 'Atraso da legenda em relação à fala', VERDE if abs(d - DELAY) <= 0.08 else AMARELO,
             f'{d:+.2f} s (padrão +0,07 s: entra um quadro antes da palavra)'.replace('.', ','))
+    # bloco de legenda que entra onde não há voz: a palavra foi marcada na hora errada (em geral, uma pausa que o texto não mostra)
+    if os.path.exists('work/legenda.json') and os.path.exists('voice.wav'):
+        vz = load('voice.wav'); q = 240; en = 20 * np.log10(np.sqrt((vz[: len(vz) // q * q].reshape(-1, q) ** 2).mean(1)) + 1e-6); lim = max(-46, np.percentile(en, 90) - 30); mudos = []
+        for t, a, b in json.load(open('work/legenda.json', encoding='utf-8')):
+            c = en[int((a - DELAY) / .005):][:200] > lim; espera = int(np.argmax(c)) * .005 if c.any() else 1.0   # quanto a voz demora para entrar depois da legenda
+            if espera > .15: mudos.append(f'"{t}" em {br(a)} s ({br(espera, 2)} s antes da voz)')
+        add('E', 'Legenda na hora da voz', VERDE if not mudos else VERMELHO, 'todo bloco entra com a fala' if not mudos else 'adiantada: ' + ', '.join(mudos[:5]) + ' (alinha_voz.py, compasso.py)')
 
 # ---- planos, cortes, títulos, motor (F, A, G) ----
 if story:
     n, L_, climax = planos(); lens = np.array([p['b'] - p['a'] + 1 for p in L_]) / 30; secos = [p for p in L_[1:] if p['seco']]; fora = [p for p in secos if not corte_livre(p['a'], climax)]
-    add('F', 'Planos', VERDE if 1.3 <= lens.mean() <= 2.6 else AMARELO, f'{len(L_)} planos, média de {br(lens.mean(), 2)} s (vídeo aprovado: 39 planos, 1,75 s)')
-    add('F', 'Cortes secos', VERDE if not fora else VERMELHO, (f'{len(secos)}, só na abertura e no clímax' if secos else 'nenhum: todas as trocas com fusão') if not fora else 'fora da abertura e do clímax: ' + ', '.join(f"{p['id']} ({br(p['a'] / 30)} s)" for p in fora))
+    if VIAJA: add('F', 'Lugares', VERDE, f'{len(L_)} lugares, e a câmera viaja por dentro de cada um')
+    else: add('F', 'Planos', VERDE if 1.3 <= lens.mean() <= 2.6 else AMARELO, f'{len(L_)} planos, média de {br(lens.mean(), 2)} s (vídeo aprovado: 39 planos, 1,75 s)')
+    add('F', 'Cortes secos', VERDE if not fora else VERMELHO, (f'{len(L_) - 1} trocas de lugar, todas com corte limpo' if corte_limpo() else f'{len(secos)}, só na abertura e no clímax' if secos else 'nenhum: todas as trocas com fusão') if not fora else 'fora da abertura e do clímax: ' + ', '.join(f"{p['id']} ({br(p['a'] / 30)} s)" for p in fora))
     p0 = len(re.findall(r'push:\s*0(?![.\d])', story))
     add('G', '`push: 0` no story.js', VERDE if not p0 else AMARELO, 'nenhum' if not p0 else f'{p0} ocorrência(s): conferir se há movimento na cena')
     # fotossensibilidade: clarões (FLASHES) e quadros de impacto (IMPACTOS) somados, no máximo 3 em qualquer 1 s
@@ -168,6 +177,12 @@ if story:
     ev.sort(); pior = max((sum(1 for e in ev if a <= e < a + 30) for a in ev), default=0)
     add('F', 'Clarões e quadros de impacto por segundo', VERDE if pior <= 3 else VERMELHO,
         f'{len(ev)} no vídeo, no máximo {pior} em 1 s (limite 3: fotossensibilidade)')
+# ---- régua de movimento (F): quanto a câmera anda, se aproxima e mostra profundidade ----
+if os.path.exists('tools/movimento.py'):
+    import movimento as mv
+    r = mv.mede(MP4); fora = [k for k, (m, s) in mv.META.items() if not mv.passa(r[k], m, s)]
+    add('F', 'Régua de movimento', VERDE if not fora else AMARELO if len(fora) == 1 or not VIAJA else VERMELHO,
+        f"câmera {br(r['câmera'])}, aproximação {br(r['aprox.'])}, profundidade {br(r['prof.'])}, parado {br(r['parado'])}%, uma viagem a cada {br(r['viagem a cada'])} s" + ('' if not fora else ' · fora da meta: ' + ', '.join(fora)))
 # ---- entrega: capas, texto do post, nomes (publicação) ----
 if os.path.isdir(ENTREGA):
     for nome in (f'Capa principal - {TITULO}.png', f'Capa alternativa - {TITULO}.png'):
@@ -195,16 +210,17 @@ if os.path.isdir(ENTREGA):
 # ---- imagem (lookmatch) e layout ----
 META = {'lum': ('brilho', 0.36, 0.54), 'lum_std': ('contraste', 0.17, 0.29), 'p2': ('ponto de preto', 0.03, 0.14),
         'p98': ('ponto de branco', 0.82, 1.0), 'sat': ('saturação', 0.38, 0.65), 'detail': ('detalhe', 0.041, 0.073),
-        'moving': ('quadros em movimento', 0.60, 1.0), 'cuts_min': ('cortes por minuto', 5, 21)}
+        'moving': ('quadros em movimento', 0.60, 1.0), 'cuts_min': ('cortes por minuto', 5, 75 if os.path.exists('web/story.js') and corte_limpo() else 21)}
 if '--sem-look' not in args and os.path.exists('tools/lookmatch.py'):
     run([sys.executable, 'tools/lookmatch.py', MP4, '--every', '30', '--json', 'out/lookmatch.json'])
     try:
         J = json.load(open('out/lookmatch.json')); ag = J.get('agg', {})
+        if VIAJA: ag.pop('cuts_min', None)   # chicote de câmera parece corte para o medidor
         fora = [(k, v) for k, v in ag.items() if k in META and not (META[k][1] <= v <= META[k][2])]
         fmt = lambda v: f'{v:.2f}'.replace('.', ',') if v < 5 else f'{v:.0f}'
         det = '; '.join(f"{META[k][0]} {fmt(v)} (meta {fmt(META[k][1])}–{fmt(META[k][2])})" for k, v in fora)
         add('Look', 'Brilho, cor e detalhe (lookmatch)', VERDE if not fora else AMARELO, det or 'tudo dentro das metas')
-        if 'cuts_min' in ag: add('F', 'Cortes por minuto (medidos)', VERDE if ag['cuts_min'] <= 15 else AMARELO, f"{br(ag['cuts_min'])} (máximo 15)")
+        if 'cuts_min' in ag: add('F', 'Cortes por minuto (medidos)', VERDE if ag['cuts_min'] <= (75 if corte_limpo() else 15) else AMARELO, f"{br(ag['cuts_min'])} (máximo {75 if corte_limpo() else 15})")
         if 'moving' in ag: add('F', 'Quadros com câmera em movimento', VERDE if ag['moving'] >= 0.6 else AMARELO, f"{ag['moving'] * 100:.0f}% (meta: 60% ou mais)")
     except Exception as e:
         add('Look', 'Brilho, cor e detalhe (lookmatch)', AMARELO, f'não foi possível medir ({e})')
@@ -215,8 +231,21 @@ if '--layout' in args and os.path.exists('tools/qa_layout.mjs'):
     if n < 0: add('A', 'Layout (qa_layout)', AMARELO, 'não rodou: ' + (out.strip().splitlines() or ['?'])[-1][:120])
     else: add('A', 'Layout (qa_layout)', VERDE if n == 0 else AMARELO, 'sem apontamentos' if n == 0 else f'{n} apontamento(s): ver a saída do qa_layout e justificar ou corrigir')
     open('out/qa_layout.txt', 'w', encoding='utf-8').write(out)
+    if os.path.exists('tools/rosto_legenda.mjs') and os.path.exists('work/legenda.json'):
+        o = run(['node', 'tools/rosto_legenda.mjs']).stdout; ls = [l.strip() for l in o.splitlines() if l.startswith('  ')]
+        coberto = 'nenhum rosto coberto' not in o; add('A', 'Legenda sobre rosto', VERMELHO if 'ERRO' in o else AMARELO if 'rosto' not in o else VERMELHO if coberto else VERDE, 'nenhum rosto foi medido' if 'ERRO' in o else 'não rodou' if 'rosto' not in o else '; '.join(ls[:3]) if coberto else o.strip().splitlines()[-1])
+    if os.path.exists('tools/cruza.mjs'):   # peça que entra em peça ou em cima de cabeça: reprovado duas vezes em 26/12/2026
+        if not os.path.exists('web/cruza.js'): add('B', 'Nada entra em nada', VERMELHO, 'sem web/cruza.js: descreva as peças deste vídeo (corpo das pessoas, bicho, móvel, placa, papel, objeto na mão) e rode o tools/cruza.mjs')
+        else:
+            r = run(['node', 'tools/cruza.mjs']); ls = [l.strip() for l in r.stdout.splitlines() if l.strip()]; er = [l for l in ls if l.startswith('ERRO') or l.startswith('pilha parada')]
+            add('B', 'Nada entra em nada (peças e cabeças)', VERDE if r.returncode == 0 and ls else VERMELHO, '; '.join(er[:3])[:260] or (ls[0] if ls else 'não rodou'))
+    if os.path.exists('tools/sentido.mjs'):
+        o = run(['node', 'tools/sentido.mjs']).stdout; ls = [l.strip() for l in o.splitlines() if l.strip()]
+        add('B', 'Gente anda para onde olha', VERDE if 'ninguém anda ao contrário' in o else AMARELO, (ls[0] if 'ninguém' in o else '; '.join(ls[1:4])[:220]) if ls else 'não rodou')
+    o = run(['node', 'tools/cotovelos.mjs']).stdout; m = re.search(r'(\d+) braços conferidos; (\d+) saltos', o)
+    add('C', 'Cotovelos', AMARELO if not m else VERMELHO if m.group(1) == '0' else VERDE if m.group(2) == '0' else AMARELO, 'não rodou' if not m else f'{m.group(2)} saltos em {m.group(1)} braços medidos (só movimento rápido ou troca de vista pode aparecer)')
     r = run(['node', 'tools/ritmo.mjs']); ver = [l[4:] for l in r.stdout.splitlines() if l.startswith('VER ')]
-    add('F', 'Trava de ritmo (poses e partes em movimento)', VERDE if r.returncode == 0 and not ver else AMARELO, 'poses de 0,6 a 1,2 s e até 2 partes por vez' if not ver else '; '.join(ver)[:220])
+    add('F', 'Trava de ritmo (poses e partes em movimento)', VERDE if r.returncode == 0 and not ver else AMARELO, ('até 2 partes do corpo por vez; o ritmo quem mede é a régua de movimento' if VIAJA else 'poses de 0,6 a 1,2 s e até 2 partes por vez') if not ver else '; '.join(ver)[:220])
     open('out/ritmo.txt', 'w', encoding='utf-8').write(r.stdout + r.stderr)
 
 # ---- folhas visuais ----
@@ -242,6 +271,17 @@ for k, t in enumerate(ts):
         x, y = (k % 4) * tw, (k // 4) * (th + 30); sheet.paste(Image.open(pth), (x, y + 30)); dr.text((x + 8, y + 6), f'{br(t)} s', fill='black', font=font(18))
 sheet.save('stills/revisao/celular.jpg', quality=88)
 
+# folhas densas: o vídeo inteiro, um quadro a cada 8, com o número. É onde se olha o fundo (emenda no céu, parede que falta, gente cortada no giro da câmera)
+dw, dh, passo = 216, 384, 8
+cru = subprocess.run(['ffmpeg', '-v', 'error', '-i', MP4, '-vf', f"select='not(mod(n,{passo}))',scale={dw}:{dh}", '-vsync', '0', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+Q = np.frombuffer(cru, np.uint8).reshape(-1, dh, dw, 3)
+for velho in glob.glob('stills/revisao/denso_*.jpg'): os.remove(velho)
+for s in range(0, len(Q), 40):
+    S = Image.new('RGB', (10 * dw, 4 * dh)); d2 = ImageDraw.Draw(S)
+    for i, im in enumerate(Q[s:s + 40]):
+        x, y = i % 10 * dw, i // 10 * dh; S.paste(Image.fromarray(im), (x, y)); d2.rectangle((x, y, x + 42, y + 17), fill='black'); d2.text((x + 4, y + 1), str((s + i) * passo), fill='white', font=font(13))
+    S.save(f'stills/revisao/denso_{s // 40}.jpg', quality=86)
+
 # ---- laudo ----
 ordem = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'Look', 'Pub']
 nomes = {'A': 'Enquadramento e sobreposição', 'B': 'Física e contato', 'C': 'Mãos, braços e poses', 'D': 'Desenho de personagem',
@@ -255,7 +295,7 @@ L = [f'# Revisão pré-publicação — {TITULO}', '',
 for fam in ordem:
     for f2, item, est, det in itens:
         if f2 == fam: L.append(f'| {fam} | {item} | {ICON[est]} | {det} |')
-L += ['', '**Folhas para a revisão visual:** `stills/revisao/frase_sheet.jpg` (frase × imagem) e `stills/revisao/celular.jpg` (tamanho de celular).', '',
+L += ['', '**Folhas para a revisão visual:** `stills/revisao/frase_sheet.jpg` (frase × imagem), `stills/revisao/celular.jpg` (tamanho de celular) e `stills/revisao/denso_*.jpg` (o vídeo inteiro, um quadro a cada 8).', '',
       '## Revisão visual por família (preencher olhando as folhas)', '',
       '| | Pergunta | Estado | Onde (tempo) e o que corrigir |', '|---|---|---|---|',
       '| A | Algum texto, rosto ou assunto cortado, sobreposto, na borda ou escondido? |  |  |',
@@ -264,7 +304,7 @@ L += ['', '**Folhas para a revisão visual:** `stills/revisao/frase_sheet.jpg` (
       '| D | Cabeça branca redonda, olhos ovais, tronco com a mesma altura nos giros? A obra se reconhece por cenário, objeto e contexto, sem copiar personagem? |  |  |',
       '| E | Cada frase tem sua ação na tela, no momento da palavra? |  |  |',
       '| F | Cada efeito tem camadas e movimento? A ação é real, e não um objeto solto? Pose firme no corpo do vídeo e explosão só nos picos? |  |  |',
-      '| G | Nada aprovado mudou sem pedido? Sem pisca-pisca? |  |  |',
+      '| G | Nada aprovado mudou sem pedido? Sem pisca-pisca? Nas folhas densas, o fundo está inteiro em todo quadro (céu sem emenda, parede sem buraco)? |  |  |',
       '| H | A narração tem pontes, pronúncia certa e fim que puxa comentário, debate ou parte 2? Fato, teoria e opinião estão separados, com aviso antes do spoiler? |  |  |',
       '| I | O som acompanha a imagem, sem chiado, e corta junto com a última palavra? |  |  |',
       '| Celular | Legenda, rosto e ação principal se leem no tamanho de celular? |  |  |', '',
@@ -274,4 +314,4 @@ L += ['', '**Folhas para a revisão visual:** `stills/revisao/frase_sheet.jpg` (
 os.makedirs('out', exist_ok=True)
 open('out/revisao.md', 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 print('\n'.join(L[:8 + len(itens)]))
-print(f'\nlaudo: out/revisao.md · folhas: stills/revisao/frase_sheet.jpg, stills/revisao/celular.jpg')
+print(f'\nlaudo: out/revisao.md · folhas: stills/revisao/frase_sheet.jpg, celular.jpg e denso_*.jpg')

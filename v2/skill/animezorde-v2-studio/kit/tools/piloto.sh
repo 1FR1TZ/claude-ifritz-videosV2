@@ -23,7 +23,8 @@ fi
 A=$(python3 -c "print(round(($1 + 0.1) * 30))"); B=$(python3 -c "print(round(($2 + 0.1) * 30))")
 DUR=$(python3 -c "print(round(($B - $A + 1) / 30, 2))")
 rm -rf stills/piloto && mkdir -p out && node render.mjs stills/piloto "$A-$B"
-if [ -f work/mix.wav ]; then AUD=work/mix.wav; SS=$(python3 -c "print($A / 30)")
+M=work/master.wav; [ -f $M ] || M=work/mix.wav   # o master tem o volume do vídeo final
+if [ -f $M ]; then AUD=$M; SS=$(python3 -c "print($A / 30)")
 else AUD=$(ls -t voice*.wav 2>/dev/null | grep -v pad | head -1); SS=$(python3 -c "print(max(0, $A / 30 - 0.1))"); fi
 VF="format=yuv420p"
 [ -f work/subs.ass ] && VF="setpts=PTS+$A/30/TB,ass=work/subs.ass:fontsdir=${FONTS:-fonts},setpts=PTS-STARTPTS,format=yuv420p"

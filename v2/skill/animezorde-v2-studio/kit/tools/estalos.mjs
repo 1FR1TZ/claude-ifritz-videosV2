@@ -1,0 +1,8 @@
+// Viradas secas: quem muda de lado de um quadro para o outro, sem a volta no meio (o corpo "estala"). Rodopio não conta.
+// uso: node tools/estalos.mjs [graus mínimos = 40]
+import { abre } from './_pagina.mjs';
+const min = Number(process.argv[2] || 40);
+const { pg, fecha } = await abre('', { html: `<!doctype html><canvas id="c"></canvas><script type="module">window.S = await import('/web/story.js'); window.ready = true;</script>`, init: { SCALE: 0.1 } });
+const R = await pg.evaluate((min) => { const { S } = window, out = [], ant = {}; const yaw = (o) => { const f = o.facing ?? 0; if (o.giro !== undefined && (!o.modo || o.modo === 'pe')) return o.giro; if (o.modo === 'lado' || (o.modo === 'base' && o.dir)) return f * 55; if (o.costas) return Math.sign(f || 1) * (180 - Math.abs(f) * 60); return f * (o.modo ? 46 : 75); };
+  for (let f = 0; f < S.N; f++) { const s = S.state(f), cam = s.cam?.pos; for (const a of s.actors) { if (!a.k || !a.o) continue; const y = yaw(a.o), q = ant[a.id]; if (q && q.f === f - 1 && !a.o.rodopio && !q.r) { let d = Math.abs(y - q.y) % 360; if (d > 180) d = 360 - d; const c = cam && q.cam ? Math.hypot(cam[0] - q.cam[0], cam[1] - q.cam[1], cam[2] - q.cam[2]) : 0; if (d >= min) out.push([f, a.id, a.k, Math.round(q.y), Math.round(y), Math.round(d), +c.toFixed(2), q.m + '>' + (a.o.modo ?? 'pe')]); } ant[a.id] = { f, y, r: a.o.rodopio, cam, m: a.o.modo ?? 'pe' }; } } return out; }, min); await fecha();
+console.log('quadro · quem · de → para (graus) · salto · câmera andou (m) · pose'); for (const r of R) console.log(`${r[0]}`.padEnd(6), r[1].padEnd(6), r[2].padEnd(8), `${r[3]} → ${r[4]}`.padEnd(14), `${r[5]}°`.padEnd(6), r[6], r[7]); console.log(R.length, 'virada(s) seca(s)');

@@ -6,8 +6,8 @@ uso: python3 tools/script_check.py roteiro.txt [--plano work/FRASES.md]
 roteiro.txt = só o que a voz diz, pronto para colar no TTS externo (Google AI Studio): um parágrafo por bloco, separados por linha em
 branco, sem marcação nenhuma. Ênfase, pausa, [VERIFICAR] e [AVISO DE SPOILER] ficam fora dele.
 Mostra:
-  - palavras e duração estimada na velocidade da voz Puck (medida em 11 narrações: 163 a 186 palavras por minuto, média de 170);
-    faixa das instruções: 170 a 240 palavras e 70 a 90 s;
+  - palavras, frases e duração estimada na voz do canal (Puck, medida nas gravações do v2): 0,32 s por palavra mais 0,65 s de pausa por frase. Frase
+    curta custa pausa: dois roteiros com o mesmo número de palavras podem dar tempos bem diferentes; alvo de 200 a 225 palavras em até 26 frases;
   - os blocos com o tempo de cada um: a cada 8 a 12 s tem de haver uma micro-virada, e o contexto termina por volta dos 15 s;
   - marcações, algarismos, ênfase em caixa alta, frases longas, abertura genérica e pedido de "comenta aí";
   - o gancho (a primeira frase fecha em ~5 s) e o fim (gancho para comentário, debate ou parte 2), lado a lado, para ver se emendam;
@@ -17,7 +17,8 @@ Mostra:
 """
 import os, re, sys
 
-LENTA, MEDIA, RAPIDA = 163, 170, 186
+SEG_PAL, SEG_FRASE = 0.32, 0.65   # voz do canal: segundos por palavra e de pausa por frase
+ALVO_MIN, ALVO_MAX, FRASES_MAX = 200, 225, 26
 PAL_MIN, PAL_MAX, SEG_MIN, SEG_MAX, BLOCO_MAX, CONTEXTO = 170, 240, 70, 90, 12.5, 16
 # começos que já ligam o bloco ao anterior (conectivo, retomada ou pergunta); a lista só ajuda: leia todas as passagens
 PONTES = ('e ', 'e,', 'mas ', 'só que', 'então', 'aí ', 'e aí', 'por isso', 'porque', 'pra ', 'para ', 'depois', 'quando', 'foi aí', 'foi então', 'foi ',
@@ -56,27 +57,32 @@ def riscos(frase):
     return sorted(fam), rot, verbos, nomes
 
 
+def tempo(t): return conta(t) * SEG_PAL + len(frases(t)) * SEG_FRASE
+
+
 def frases(t): return [p.strip() for p in re.split(r'(?<=[.!?…])\s+', t.strip()) if p.strip()]
 
 
 def blocos(bruto):
     """[(texto, início, fim), ...] com o tempo estimado na velocidade média da voz"""
-    out, n = [], 0
+    out, t = [], 0.1
     for p in [re.sub(r'\s+', ' ', p).strip() for p in re.split(r'\n\s*\n', bruto.strip()) if p.strip()]:
-        a = 60 * n / MEDIA; n += conta(p); out.append((p, a, 60 * n / MEDIA))
+        a = t; t += tempo(p); out.append((p, a, t))
     return out
 
 
 def main():
     if len(sys.argv) < 2: sys.exit(__doc__)
-    bruto = open(sys.argv[1], encoding='utf-8').read().strip(); B = blocos(bruto); n = conta(bruto); med = 60 * n / MEDIA; probs = 0
+    bruto = open(sys.argv[1], encoding='utf-8').read().strip(); B = blocos(bruto); n = conta(bruto); nf = sum(len(frases(b[0])) for b in B); med = B[-1][2] - SEG_FRASE + 0.15; probs = 0
 
     def aviso(t):
         nonlocal probs; probs += 1; print('  CONFERIR: ' + t)
-    print(f'palavras: {n}  |  duração estimada: {60 * n / RAPIDA:.0f} a {60 * n / LENTA:.0f} s (média de {med:.0f} s)  |  faixa: {PAL_MIN} a {PAL_MAX} palavras, {SEG_MIN} a {SEG_MAX} s')
-    if n > PAL_MAX: aviso(f'passa da faixa: cortar cerca de {n - PAL_MAX} palavras')
-    elif n < PAL_MIN: aviso(f'abaixo da faixa: faltam cerca de {round(SEG_MIN * MEDIA / 60) - n} palavras para dar {SEG_MIN} s na voz do canal')
-    elif med < SEG_MIN: aviso(f'cabe na faixa de palavras, mas na velocidade da voz Puck dá só {med:.0f} s: faltam cerca de {round(SEG_MIN * MEDIA / 60 + 0.5) - n} palavras, ou a narração precisa ser mais lenta')
+    print(f'palavras: {n}  |  frases: {nf}  |  duração estimada: {med * 0.96:.0f} a {med * 1.04:.0f} s (média de {med:.0f} s)  |  alvo: {ALVO_MIN} a {ALVO_MAX} palavras, {SEG_MIN} a {SEG_MAX} s')
+    if n > PAL_MAX: aviso(f'passa da faixa das instruções: cortar cerca de {n - ALVO_MAX} palavras')
+    elif n > ALVO_MAX: aviso(f'acima do alvo: na voz do canal deve dar {med:.0f} s; cortar cerca de {n - ALVO_MAX} palavras')
+    elif n < PAL_MIN: aviso(f'abaixo da faixa: na voz do canal deve dar só {med:.0f} s')
+    elif n < ALVO_MIN: aviso(f'abaixo do alvo: na voz do canal deve dar {med:.0f} s; somar cerca de {ALVO_MIN - n} palavras')
+    if n <= ALVO_MAX and med > SEG_MAX - 2: aviso(f'perto do limite: {med:.0f} s com {nf} frases; juntar ou cortar frases (cada uma custa {v(SEG_FRASE, 2)} s de pausa; alvo de até {FRASES_MAX})')
 
     print('\nFALA LIMPA')
     marcas = sorted(set(re.findall(r'\[[^\]]*\]|\{[^}]*\}|<[^>]*>|\([^)]*\)|[*_#|~]+', bruto)))
@@ -98,7 +104,7 @@ def main():
     if len(B) < 6: aviso(f'só {len(B)} blocos: um vídeo de {SEG_MIN} a {SEG_MAX} s pede de 7 a 11')
     elif B[1][2] > CONTEXTO: aviso(f'o contexto vai até {v(B[1][2])} s: o mínimo para entender o jogo cabe em cerca de 15 s')
 
-    primeira, ultima = frases(B[0][0])[0], frases(B[-1][0])[-1]; seg = 60 * conta(primeira) / MEDIA
+    primeira, ultima = frases(B[0][0])[0], frases(B[-1][0])[-1]; seg = SEG_PAL * conta(primeira)
     print(f'\nGANCHO E FIM\n  última: "{ultima}"\n  primeira: "{primeira}"\n  (a última convida a responder, debater ou ver a parte 2? emenda na primeira?)')
     if seg > 6.5: aviso(f'a primeira frase leva cerca de {v(seg)} s: a ação e a consequência fecham em ~5 s')
     if GENERICA.search(primeira): aviso('abertura genérica: comece pela ação, sem saudação nem "você sabia"')
@@ -124,8 +130,8 @@ def main():
         L = ['# Roteiro de produção', '', 'A fala limpa, para colar no TTS externo, é o `roteiro.txt`. Aqui ficam a imagem, o som, as marcas de corte e as peças do banco (`references/banco-de-pecas.md`).',
              'Cada frase tem uma ação visível, e o verbo de ação acontece no quadro da palavra. Marcas: `[AVISO DE SPOILER]` antes da revelação; `[VERIFICAR]` enquanto o fato não estiver confirmado.', '']
         for i, (p, a, b) in enumerate(B):
-            parte = 'ABERTURA (corte seco permitido até 3 s)' if i == 0 else 'ENCERRAMENTO (fechamento seco, com gancho)' if i == len(B) - 1 else 'CONTEXTO MÍNIMO' if b <= CONTEXTO and i == 1 else 'DESENVOLVIMENTO (marcar aqui qual bloco é a VIRADA / CLÍMAX)'
-            L += [f'## Bloco {i + 1} · {v(a)} a {v(b)} s · {parte}', '', '- **Micro-virada:** ', f"- **Entrada:** {'primeiro quadro já em ação' if i == 0 else 'fusão de 8 quadros'}", '', '| # | FALA (OFF) | VISUAL / CENA | SFX | Peças do banco | Riscos |', '|---|---|---|---|---|---|']
+            parte = 'ABERTURA (movimento rápido permitido até 3 s)' if i == 0 else 'ENCERRAMENTO (fechamento seco, com gancho)' if i == len(B) - 1 else 'CONTEXTO MÍNIMO' if b <= CONTEXTO and i == 1 else 'DESENVOLVIMENTO (marcar aqui qual bloco é a VIRADA / CLÍMAX)'
+            L += [f'## Bloco {i + 1} · {v(a)} a {v(b)} s · {parte}', '', '- **Micro-virada:** ', f"- **Entrada:** {'primeiro quadro já em ação' if i == 0 else 'corte limpo, na palavra'}", '', '| # | FALA (OFF) | VISUAL / CENA | SFX | Peças do banco | Riscos |', '|---|---|---|---|---|---|']
             for s in frases(p):
                 k += 1; fam, _, verbos, _ = riscos(s); L.append(f"| {k} | {s.replace('|', '/')} |  |  |  | {','.join(fam)}{' (' + ', '.join(verbos) + ')' if verbos else ''} |")
             L.append('')

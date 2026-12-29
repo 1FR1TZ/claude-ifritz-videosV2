@@ -9,11 +9,11 @@ Do tema ao post, com o que cada um faz, o que olhar antes de aprovar e onde fica
 | 1. Pedido | você | obra, arco, recorte e objetivo | |
 | 2. Ideias | Claude | 10 opções numeradas | você escolhe |
 | 3. Roteiro | Claude | os 7 itens da entrega | **Trava 1** |
-| 4. Personagens e plano | Claude | a folha do elenco e a tabela frase × ação | **Trava 2** |
-| 5. Voz | você | a narração, gerada no Google AI Studio | |
-| 6. Cena piloto | Claude | 3 a 6 s prontos, só se houver roupa, pose ou efeito novo | **Trava 2,5** |
-| 7. Prévia | Claude | uma imagem por frase e três por plano | **Trava 3** |
-| 8. Som, render e legenda | Claude | o MP4 pronto | **Trava 4** |
+| 4. Personagens e plano | Claude | a folha com o elenco inteiro e a tabela frase × ação | **Trava 2** |
+| 5. Amostra da abertura | Claude | os 10 primeiros segundos animados: é aqui que o gancho se acerta | **Trava 2,5** |
+| 6. Voz | você | a narração, gerada no Google AI Studio | |
+| 7. Prévia | Claude | o vídeo inteiro, com som e legenda | **Trava 3** |
+| 8. Vídeo final | Claude | o MP4 em tamanho cheio, igual à prévia aprovada e conferido | **Trava 4** |
 | 9. Finalizar | Claude | capas, legenda, hashtags e pastas | você publica |
 | 10. Depois de publicado | os dois | a curva de retenção vira regra nova | |
 
@@ -22,20 +22,25 @@ Do tema ao post, com o que cada um faz, o que olhar antes de aprovar e onde fica
 ## O que olhar antes de aprovar
 
 ### O roteiro (Trava 1)
-- A primeira frase mostra alguém **fazendo algo absurdo**? Sem data, sem nome, sem "você sabia".
+- A primeira frase se entende **sem conhecer o anime**? Ela traz uma coisa concreta e um absurdo, ou uma dúvida que todo mundo já teve? Sem data, sem nome de personagem ou de golpe.
+- A segunda frase apresenta a história e o anime?
 - Dá para **desenhar** cada frase? Se não dá, ela está explicando demais.
 - Cada parágrafo **emenda** no anterior, ou parece uma lista de fatos?
 - Está claro o que é fato, teoria, lenda e opinião?
 - Lido em voz alta, sem correr, ele passa de 70 segundos?
-- A última frase dá vontade de responder?
+- A pergunta do fim é viva, em tom de conversa, e qualquer um responde?
 
 ### Os personagens (Trava 2)
 - Dá para reconhecer cada um **de longe**, só pela cor e pelo acessório?
-- Cabeça branca redonda, dois olhos ovais em pé, luva sem dedos, tronco com a mesma altura em todos os giros?
+- Cabeça branca redonda, dois olhos ovais em pé, luva sem dedos, tronco com a mesma altura e com espessura em todos os giros?
+- Moça tem corpo e cabelo de moça? Os secundários também estão na folha?
 - Lembra a obra **sem copiar** ninguém?
 
 ### A prévia (Trava 3)
-- Cubra o texto. Só com as imagens, dá para entender a história?
+- Tape o som. Só com as imagens, dá para entender a história?
+- Na abertura, dá tempo de entender cada ação vendo **uma vez só**?
+- A câmera viaja pelo cenário, ou parece desenho parado?
+- Alguma coisa atravessa outra: objeto, cabelo, veículo, parede?
 - Cada frase tem a sua ação, no momento da palavra?
 - Algum rosto está cortado, na borda ou atrás da legenda?
 - Todo mundo está com o pé no chão e com sombra?
@@ -48,7 +53,7 @@ Do tema ao post, com o que cada um faz, o que olhar antes de aprovar e onde fica
 
 ## A anatomia do roteiro
 
-Cinco partes, com os tempos de um vídeo de 80 segundos. Os exemplos são do vídeo aprovado.
+Cinco partes, com os tempos de um vídeo de 80 segundos. Os exemplos são do vídeo modelo.
 
 | Parte | Tempo | Para que serve | Exemplo |
 |---|---|---|---|
@@ -56,7 +61,9 @@ Cinco partes, com os tempos de um vídeo de 80 segundos. Os exemplos são do ví
 | **2. Contexto mínimo** | até 15 s | só o que falta para entender o jogo | "Dez minutos antes, está todo mundo na praia, montando uma festa." |
 | **3. Desenvolvimento** | 15 a 58 s | blocos de 8 a 12 s, cada um com a sua virada; a história vira contra o herói perto dos 22 s | "O neto se desespera: vô, é tudo que a gente tem!" |
 | **4. Virada ou clímax** | 58 a 70 s | o que justifica assistir até o fim | "Leva tudo, e não tem ninguém em casa." |
-| **5. Encerramento** | até o fim | o que é fato ou lenda, o dado final e o gancho para comentar | "E o homem que pagou por esse muro?" |
+| **5. Encerramento** | até o fim | o que é fato ou lenda, o dado final e a pergunta para comentar | "E o homem que pagou por esse muro?" |
+
+Nos vídeos de anime, a abertura é uma frase que serve para todo mundo ("Eu tenho certeza que você conhece essa cena aqui."), a obra entra na frase seguinte, e o fim fala com quem assiste ("E aí, onde foi que você viu essa cena pela primeira vez? Comenta aí!").
 
 **O molde do vídeo aprovado** é o do azarão com um mecanismo escondido: alguém faz uma coisa absurda, todo mundo fica contra, e uma explicação simples, comparada com algo de casa, prova que ele estava certo. Aqui, o tsunami é a água balançando na banheira. Três das cinco referências estudadas seguem esse mesmo molde.
 
@@ -71,7 +78,14 @@ Estas ferramentas rodam dentro da pasta do vídeo. Elas não substituem o olho, 
 | Ferramenta | O que ela procura |
 |---|---|
 | `script_check.py` | palavras, duração, blocos longos, passagens secas entre parágrafos e frases difíceis de mostrar |
-| `ritmo.mjs` | poses que não param, partes demais se mexendo juntas, corte seco fora do lugar |
+| `ritmo.mjs` | poses que não param e partes demais se mexendo juntas |
+| `movimento.py` | quanto a câmera anda, comparado com os vídeos de referência |
+| `cruza.mjs` | peça que atravessa peça, gente ou cabeça |
+| `sentido.mjs` | gente andando de ré ou de costas para a câmera |
+| `estalos.mjs` | personagem que troca de lado num quadro só |
+| `rosto_livre.mjs` e `rosto_legenda.mjs` | rosto tapado por coisa que voa ou pela legenda |
+| `saltos.py` | quadro que pula ou trava |
+| `ouvido.py` | som que parece o que não deve (tiro, pum) |
 | `qa_layout.mjs` | rosto cortado ou coberto, personagem flutuando, texto em cima de rosto |
 | `frase_sheet.py` | monta a folha com uma imagem por frase |
 | `triptych.py` | monta a folha com começo, meio e fim de cada plano |
@@ -93,7 +107,9 @@ Cada vídeo mora em `~/shorts-v2/<nome>/`.
 | `voice.wav` | a narração |
 | `web/story.js` | o filme: planos, câmera, luz e personagens de cada quadro |
 | `web/world.js` | os cenários 3D |
-| `web/arroz.js` | os desenhos da história (num vídeo novo, o arquivo leva o nome dela) |
+| `web/cenas_*.js` | uma função por cena, nos vídeos de anime |
+| `web/cruza.js` | o que a checagem de peças atravessadas mede neste vídeo |
+| `web/arroz.js` | os desenhos do vídeo modelo (num vídeo novo, o arquivo leva o nome da história) |
 | `web/boneco.js` | o boneco: corpos, roupas, cabelos e objetos de mão |
 | `audio.py` | a trilha e os efeitos, criados em código |
 | `work/` | tempos de cada frase, plano de cenas, legenda e som mixado |

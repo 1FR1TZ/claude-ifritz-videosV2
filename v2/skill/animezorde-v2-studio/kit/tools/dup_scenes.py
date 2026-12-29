@@ -5,8 +5,8 @@ uso:
   python3 tools/dup_scenes.py add  <nome> [pasta_de_quadros]              guarda os planos deste vídeo na biblioteca
   python3 tools/dup_scenes.py check [pasta_de_quadros] [--limit 0.35]     compara este vídeo com a biblioteca
 
-Biblioteca: $SCENE_LIB ou ~/shorts-v2/_cenas/<nome>.npz. Cada plano é descrito por dois quadros (50% e 85%): detalhe em cinza (a
-imagem menos o borrão dela, para a cor geral não pesar) e uma grade grossa de cor. Distância 0 = igual. Abaixo do limite, mude o
+Biblioteca: $SCENE_LIB ou ~/shorts-v2/_cenas/<nome>.npz (os vídeos já finalizados vêm no kit, em kit/cenas/). O próprio vídeo é
+pulado, pelo nome da pasta. Cada plano é descrito por dois quadros (50% e 85%): detalhe em cinza (a imagem menos o borrão dela, para a cor geral não pesar) e uma grade grossa de cor. Distância 0 = igual. Abaixo do limite, mude o
 cenário, o ângulo ou a luz do plano novo. Reaproveitar peça do banco é certo; repetir o enquadramento, não.
 """
 import sys, os, re, glob
@@ -14,6 +14,8 @@ import numpy as np, cv2
 from _planos import planos
 
 LIB = os.environ.get("SCENE_LIB", os.path.expanduser("~/shorts-v2/_cenas"))
+mini = lambda v: np.clip(np.round(v * 20), -127, 127).astype(np.int8)   # guardado em 1 byte por valor
+cheio = lambda v: v.astype(np.float32) / 20 if v.dtype == np.int8 else v
 argv = sys.argv[1:]
 limit = 0.35
 if "--limit" in argv:
@@ -43,16 +45,18 @@ if cmd == "add":
     name = args[1]; fr = args[2] if len(args) > 2 else "frames"
     os.makedirs(LIB, exist_ok=True); d = describe(fr)
     np.savez_compressed(os.path.join(LIB, name + ".npz"), meta=np.array([[i, a, b] for i, a, b, _ in d]),
-                        desc=np.stack([x[3][0] for x in d]), desc2=np.stack([x[3][-1] for x in d]))
+                        desc=mini(np.stack([x[3][0] for x in d])), desc2=mini(np.stack([x[3][-1] for x in d])))
     print(f"{name}: {len(d)} planos guardados em {LIB}")
 else:
     fr = args[1] if len(args) > 1 else "frames"
     mine = describe(fr); hits = []
     for f in glob.glob(os.path.join(LIB, "*.npz")):
         z = np.load(f); name = os.path.basename(f)[:-4]
+        if name == os.path.basename(os.getcwd()): continue
+        Z = {k: cheio(z[k]) for k in ("desc", "desc2")}
         for (i, a, b, D) in mine:
             for k, (j, ja, jb) in enumerate(z["meta"]):
-                dist = min(1 - float(np.dot(D[x], z[key][k]) / len(D[x])) for x in range(len(D)) for key in ("desc", "desc2"))
+                dist = min(1 - float(np.dot(D[x], Z[key][k]) / len(D[x])) for x in range(len(D)) for key in ("desc", "desc2"))
                 hits.append((dist, i, a, b, name, int(j)))
     hits.sort(); bad = [h for h in hits if h[0] <= limit]
     for dist, i, a, b, name, j in (bad or hits[:3]):

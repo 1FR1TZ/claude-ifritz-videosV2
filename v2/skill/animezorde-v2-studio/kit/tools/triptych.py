@@ -5,7 +5,7 @@
   2  node render.mjs stills/trip "<lista>"
   3  python3 tools/triptych.py sheet           -> stills/triptych.jpg (uma linha por plano)
 
-O começo é 6 quadros depois da entrada (já fora da fusão) e o fim, 6 antes da saída.
+O começo é 6 quadros depois da entrada (a cena já assentou) e o fim, 6 antes da saída.
 """
 import os, sys
 from PIL import Image, ImageDraw

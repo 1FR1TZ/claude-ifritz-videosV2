@@ -4,10 +4,11 @@ O canal é monetizado: só entra material próprio ou com licença livre para us
 
 | Material | Origem | Licença |
 |---|---|---|
-| Documentos, guia, skill, boneco, cenários, cartões, efeitos, sons, ferramentas e o vídeo aprovado | produção própria do canal @animezorde | do dono do canal (todos os direitos reservados, salvo indicação) |
-| `v2/assets/kenney/` e `kit/assets-min/` | https://kenney.nl (Nature, Retro Fantasy, Castle, City Commercial, City Suburban, City Roads, Furniture, Food) | CC0 1.0 (`License.txt` em cada kit) |
+| Documentos, guia, skill, boneco, cenários, cartões, efeitos, sons, ferramentas, o vídeo modelo e os dez vídeos guardados em `kit/videos/` | produção própria do canal @animezorde | do dono do canal (todos os direitos reservados, salvo indicação) |
+| Narração do canal, dentro de `kit/videos/` | gerada no Google AI Studio, voz Puck | do dono do canal |
+| `v2/assets/kenney/` e `kit/assets-min.tar.gz` | https://kenney.nl (Nature, Retro Fantasy, Castle, City Commercial, City Suburban, City Roads, Furniture, Food) | CC0 1.0 (`License.txt` em cada kit) |
 | three.js, claude-animated-shorts, Animated-23D-Xavier, style-short | código que o motor usa ou adapta | MIT |
-| Libre Franklin, Anton, Poppins | Google Fonts | SIL OFL 1.1 |
+| Libre Franklin, Anton, Poppins, Potta One | Google Fonts | SIL OFL 1.1 |
 | Voz-guia e multidões (`kit/exemplo`, `kit/vozes` e o vídeo em `v2/modelo`) | vozes sintéticas do modelo Kokoro-82M | Apache 2.0; provisórias, para prévia |
 
 O detalhe de cada peça do motor, com os textos de licença, está em `v2/skill/animezorde-v2-studio/kit/LICENCAS.md`.

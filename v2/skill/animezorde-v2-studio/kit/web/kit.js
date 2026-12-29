@@ -26,7 +26,7 @@ export const loadKit = async (names, base = './assets/kenney-nature/', opt = {})
     });
     kit[n] = g.scene; res();
   }, undefined, () => { console.warn('kit: missing ' + n); res(); }))));
-  return kit;
+  return Object.fromEntries(names.filter((n) => kit[n]).map((n) => [n, kit[n]])); // sempre na ordem pedida: a de chegada muda a cada render, e a cidade sorteada mudaria no meio do filme
 };
 export const place = (parent, kit, name, x, y, z, s = 1, ry = 0) => {
   if (!kit[name]) return null;

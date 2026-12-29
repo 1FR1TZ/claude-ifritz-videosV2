@@ -15,7 +15,7 @@ quadro de cada frase é o do meio da frase + DELAY.
 import json, os, re, subprocess, sys, textwrap
 from PIL import Image, ImageDraw, ImageFont
 
-DELAY = 0.1
+DELAY = float(open('work/atraso.txt').read()) if os.path.exists('work/atraso.txt') else 0.1
 FPS = 30
 P = json.load(open("work/phrases.json", encoding="utf-8"))["phrases"]
 N = None

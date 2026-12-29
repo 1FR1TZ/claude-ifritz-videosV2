@@ -14,7 +14,7 @@ args = [a for a in sys.argv[1:] if not a.startswith('--')]; saida = None
 if '--saida' in sys.argv: saida = os.path.expanduser(sys.argv[sys.argv.index('--saida') + 1]); args = [a for a in args if os.path.expanduser(a) != saida]
 raiz = os.path.expanduser(args[0] if args else '~/shorts-v2'); saida = saida or os.path.join(raiz, '_catalogo')
 PERGUNTA = """import { abre } from './tools/_pagina.mjs'; const { pg, fecha } = await abre('', { html: `<!doctype html><canvas id="c"></canvas><script type="module">window.S = await import('/web/story.js'); window.ready = true;</script>`, init: { SCALE: 0.1 } });
-console.log('@@' + JSON.stringify(await pg.evaluate(() => (S.SHOT_LIST ?? S.SHOTS).map((s) => { const m = (s.a + s.b) >> 1, q = S.state(m); return [q.set, q.light, s.a, s.b, m]; })))); await fecha();"""
+console.log('@@' + JSON.stringify(await pg.evaluate(() => (S.SHOT_LIST ?? S.SHOTS).map((s, i, L) => { const b = s.b ?? L[i + 1]?.a ?? S.N, m = (s.a + b) >> 1, q = S.state(m); return [[q.set, q.world?.est, q.world?.ceu].filter(Boolean).join(' '), typeof q.light === 'string' ? q.light : 'mistura', s.a, b, m]; })))); await fecha();"""
 
 
 def fonte(t):

@@ -160,10 +160,15 @@ export const FACE = {
   angry: { eye: ["dot", "dot"], brow: [8, -4], mouth: "teeth" },  // raiva
   sad: { eye: ["small", "small"], brow: [-8, 3], mouth: "frown" },  // tristeza
   determined: { eye: ["dot", "dot"], brow: [5, -2], mouth: "dash" },  // determinação / foco
+  confiante: { eye: ["dot", "dot"], brow: [5, -2], mouth: "smirk" },  // foco com meio sorriso
   cry: { eye: ["squeeze", "squeeze"], brow: [-7, 3], mouth: "wave" },  // choro (use react: 'lagrimas')
   scared: { eye: ["small", "small"], brow: [-6, 1], mouth: "O" },  // medo
   grito: { eye: ["dot", "dot"], brow: [8, -4], mouth: "O" },  // grito de raiva
   bufa: { eye: ["squeeze", "squeeze"], brow: [-4, 2], mouth: "O" },  // sem fôlego
+  zen: { eye: ["calmo", "calmo"], brow: [-3, -1], mouth: "smile" },  // meditando: olhos fechados, rosto solto
+  pidao: { eye: ["pidao", "pidao"], brow: [-9, 4], mouth: "wave" },  // olho grande e brilhante de quem implora (bichos)
+  sopra: { eye: ["calmo", "calmo"], brow: [-4, 0], mouth: "o" },  // soltando o ar devagar
+  hein: { eye: ["dot", "dot"], brow: [4, 2], brow2: [-9, -6], mouth: "torta" },  // "hein?": uma sobrancelha desce, a outra sobe, e a boca entorta
 };
 export const EXPRESSIONS = Object.keys(FACE);
 
@@ -192,6 +197,7 @@ export const mouth = (p, kind, mx, my, u, k = 1) => {
       p.poly([[mx - 12 * u * k, my - 4 * u], [mx + 12 * u * k, my - 4 * u], [mx + 11 * u * k, my + 4 * u], [mx - 11 * u * k, my + 4 * u]], WHITE, 3 * u);
       for (const j of [-1, 0, 1]) p.stroke([[mx + j * 6 * u * k, my - 4 * u], [mx + j * 6 * u * k, my + 4 * u]], 1.5 * u);
       break;
+    case "torta": p.stroke([[mx - 8 * u * k, my + 2.2 * u], [mx - 3 * u * k, my - 0.4 * u], [mx + 2 * u * k, my + 0.6 * u], [mx + 8 * u * k, my - 3 * u]], mw); break;
     case "lick": p.arc(mx, my - 3 * u, 8 * u * k, 4.5 * u, 20, 160, mw); p.ell(mx + 6 * u * k, my + 3 * u, 3.6 * u, 4.6 * u, TONGUE, 2.4 * u); break;
   }
 };

@@ -4,6 +4,8 @@ Todo roteiro do v2 chega neste formato, nesta ordem. O exemplo usa a história d
 
 **O que é real aqui:** a fala, os ganchos, as cenas e os sons são os do vídeo. A direção da voz, a capa, a legenda, as hashtags e a continuidade foram escritas para este guia e ainda não passaram pelo dono do canal.
 
+**O que mudou depois deste vídeo:** hoje o corte é limpo, sem fusão, a câmera viaja pelo cenário e o fim traz uma pergunta em tom de conversa. O formato dos 7 itens é o mesmo. Para ler a fala de um vídeo de anime, na pasta da skill: `python3 kit/video.py le akira-slide roteiro.txt`.
+
 ---
 
 ## 1. Título interno
@@ -119,6 +121,7 @@ Houve mortes nos dois tsunamis. Por isso o roteiro diz "o muro segurou", e não 
 
 ## Num tema de anime, o que muda
 
+- O **bloco 1** é uma frase só, que qualquer pessoa entende sem conhecer o anime.
 - O **bloco 2** diz a obra e o arco em uma frase, para quem não lembra.
 - O **bloco 8** separa o que está no mangá, o que só existe no anime e o que é teoria dos fãs.
 - Se a virada revela algo importante, o roteiro leva `[AVISO DE SPOILER]` antes dela.

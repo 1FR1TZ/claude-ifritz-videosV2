@@ -10,12 +10,12 @@ FD = os.environ.get('FONTS', 'fonts')
 A = os.path.join(FD, 'Anton-Regular.ttf')
 P = os.path.join(FD, 'Poppins-Bold.ttf')
 INK = (29, 20, 32); YEL = (255, 212, 59); RED = (226, 69, 60); WHITE = (255, 255, 255)
-def base(bg, top_col=(14, 8, 20)):
+def base(bg, top_col=(14, 8, 20), veu=1.0):
     im = Image.open(bg).convert('RGB').resize((1080, 1920))
     sh = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(sh)
     for y in range(980):
         a = 0.92 - 0.17 * (y / 539) if y < 539 else 0.75 * (1 - (y - 539) / 441)
-        d.line([(0, y), (1080, y)], fill=top_col + (int(a * 255),))
+        d.line([(0, y), (1080, y)], fill=top_col + (int(a * veu * 255),))
     return Image.alpha_composite(im.convert('RGBA'), sh)
 def text(im, xy, s, size, fill, stroke, rot=0, centro=False):
     f = ImageFont.truetype(A, size)
@@ -31,10 +31,12 @@ def tag(im, xy, s, rot=2, centro=False):
     layer = Image.new('RGBA', (w + 20, h + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
     d.rounded_rectangle([10, 10, 10 + w, 10 + h], 8, fill=RED); d.text((34 - l, 23 - t), s, font=f, fill='white')
     layer = layer.rotate(rot, expand=True, resample=Image.BICUBIC); im.alpha_composite(layer, ((1080 - layer.width) // 2 if centro else xy[0] - 10, xy[1] - 10)); return h
-def cover(bg, out, lines, tag_text=None, tag_first=True, top_col=(14, 8, 20), centro=False):
-    """lines: lista de (texto, 'white' | 'impact' | 'number'); no máximo 5 palavras somando as linhas"""
+def cover(bg, out, lines, tag_text=None, tag_first=True, top_col=(14, 8, 20), centro=False, topo=268, veu=1.0):
+    """lines: lista de (texto, 'white' | 'impact' | 'number'); no máximo 5 palavras somando as linhas.
+    veu: força do escurecido do topo (1 = normal; 0.6 deixa aparecer o que explode atrás do título).
+    topo: onde a etiqueta começa. Em miniatura 3:4 (grade do perfil) somem 240 px em cima e 240 embaixo: nada importante fora de 250 a 1670."""
     n = sum(len(s.split()) for s, _ in lines); assert n <= 5, f'a capa tem {n} palavras (máximo 5)'
-    im = base(bg, top_col); y = 190
+    im = base(bg, top_col, veu); y = topo
     if tag_text and tag_first: y += tag(im, (70, y), tag_text, centro=centro) + 46
     for s, kind in lines:
         if kind == 'white': y += text(im, (70, y), s, 150, WHITE, 10, centro=centro) + 6

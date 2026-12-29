@@ -1,7 +1,7 @@
 // Câmera e vida mínima. Gestos de câmera medidos no canal de referência (Animated-23D-Xavier, MIT; voo entre lugares: style-short, MIT):
 // - a câmera quase nunca para: no plano parado ela empurra devagar (0,15 a 0,35% por quadro)
 // - deslize simétrico, com entrada e saída longas (smootherstep), de 18 a 45 quadros; nunca um tranco de 3 quadros
-// - mudança de lugar em voo contínuo (via) ou plano novo com fusão; corte seco só na abertura (0 a 3 s) e no clímax (seco: true em SHOTS)
+// - mudança de lugar em voo contínuo (via) ou plano novo em corte limpo (CORTE_LIMPO = true no story.js)
 // - drama: inclinação de 4 a 8 graus (0,06 a 0,14 rad) com dur >= 18; impacto: tremor de 7 quadros que troca de lado
 // No story.js:
 //   const CAM = [{ f: 0, pos, look, fov: 40, push: 0.0025 },

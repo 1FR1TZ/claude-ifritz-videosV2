@@ -67,6 +67,7 @@ for pi, pe, sj, se in blocks:
         s0 = t_a + (t_b - t_a) * acc / tot; acc += syls[k]; s1 = t_a + (t_b - t_a) * acc / tot
         out.append({"i": k, "text": phr[k], "start": round(s0, 3), "end": round(s1, 3),
                     "f0": round(s0 * 30), "f1": round(s1 * 30)})
+os.makedirs(a.out, exist_ok=True)
 json.dump({"duration": dur, "frames": round(dur * 30), "phrases": out}, open(f"{a.out}/phrases.json", "w"),
           ensure_ascii=False, indent=1)
 # narração gravada: os tempos exatos da voz-guia deixam de valer (a legenda dá preferência a eles)
