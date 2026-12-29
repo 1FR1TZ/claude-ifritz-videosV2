@@ -128,6 +128,7 @@ Trava: `[PACING LOCK]`
 | Vistos de cima, os personagens viraram tiras finas | câmera com gente em quadro desce no máximo uns 55° | na prévia |
 | Placa cortada no fim do plano ou embaixo da legenda, e letra encostada na moldura | texto de cenário inteiro, com folga, e fora da faixa da legenda | primeiro e último quadro da parada, em tamanho cheio e com a legenda |
 | Gente afundada no sofá, carta dentro da cabeça, câmera atravessando árvore, folha atravessando o rabo de cavalo novo | "Tudo apoiado" e "Nada entra em nada" (seção 3); mudou cabelo ou roupa, conferir de novo o que passa perto | `tools/cruza.mjs`, com as peças deste vídeo, `tools/pisca.py` e a prévia ampliada em pé, assento, mão e cabeça |
+| O céu do fundo terminava num corte reto, visto só com o vídeo pronto | pintura que dá a volta no cenário continua do outro lado, sem emenda; o fundo também se confere | antes de mandar o final, o vídeo inteiro em folhas, um quadro a cada 8 (`tools/revisao.py`, do kit) |
 | A cena de silêncio parecia travada, e o calendário piscava | nenhuma imagem idêntica por mais de 0,4 s; objeto fino com contorno contínuo | na prévia |
 | A porta soava como pum, e os passos, como tiro | nada de rangido grave em pulsos nem de estalo seco | na prévia com som |
 | A checagem dizia "tudo certo" sem ter medido ninguém, ou medindo as peças do vídeo anterior | a ferramenta diz quantas coisas mediu, e zero é erro; teste novo só vale se acusar a versão reprovada | em cada checagem |
