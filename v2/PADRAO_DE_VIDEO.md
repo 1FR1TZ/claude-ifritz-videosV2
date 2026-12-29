@@ -1,10 +1,10 @@
 # Padrão de vídeo do ANIMEZORDE V2
 
 Todo vídeo do @animezorde sai neste padrão. O texto é o mesmo no projeto do Claude e no GitHub (`v2/PADRAO_DE_VIDEO.md`).
-Última revisão: 29/12/2026, depois de "Por que o vilão espera a transformação".
+Última revisão: 29/12/2026, depois de "Akira Slide - A freada que todo mundo copiou".
 
 - **O que vale, em ordem:** a conversa com o dono do canal, as instruções do projeto (Prompt Mestre), este documento, o `SHORT_AI_BLUEPRINT.md` e a skill `animezorde-v2-studio`. Entre duas regras, vale a mais recente.
-- **Modelos aprovados:** "O velho que queimou a colheita" (imagem, luz, legenda e som) e "O teste do copo" (câmera, cenário e formato "como funciona"). "Por que o vilão espera a transformação", o primeiro com o corpo que gira de verdade, é o ponto de partida do próximo.
+- **Modelos aprovados:** "O velho que queimou a colheita" (imagem, luz, legenda e som) e "O teste do copo" (câmera, cenário e formato "como funciona"). "Akira Slide", com veículos em 3D e gente montada, é o ponto de partida do próximo.
 - **Nada do modelo antigo (v1) entra.**
 
 ## 1. O que está travado
@@ -13,13 +13,13 @@ Todo vídeo do @animezorde sai neste padrão. O texto é o mesmo no projeto do C
 - **Proibido:** 3D realista ou escultórico, detalhe facial a mais (só moça tem cílio) e o que quebrar a identidade das referências.
 - **A obra se reconhece por indícios:** nome na fala e na legenda, cenário do mesmo tipo com desenho nosso, objeto genérico e situação contada do nosso jeito. Personagem protegido, roupa-assinatura, símbolo, fala e cena famosa não são copiados. Pessoa real com nome nunca é desenhada.
 - **Pedido de personagem "igual" ou "parecido" com o da obra:** dizer não uma vez, sem versão disfarçada (nem só pela cor da roupa ou do cabelo), e mandar opções nossas numeradas. Já a imagem de um personagem original que o dono do canal manda é redesenhada de perto no nosso boneco: contorno, cabelo, roupa e cor.
-- **O elenco combina com a obra:** quem representa um personagem citado tem o mesmo sexo e papel dele, e a ligação é feita pelo nome. Roupa, cabelo e criatura têm cara de anime, no gênero da história (ninja com roupa de ninja, dragão num jogo de cartas), e ninguém parece figurante.
+- **O elenco combina com a obra:** quem representa um personagem citado é do mesmo tipo (herói de capa, vampira, ninja), sexo e papel dele, com desenho nosso, e a ligação é feita pelo nome. Roupa, cabelo e criatura têm cara de anime, e ninguém parece figurante.
 
 ## 2. O boneco
 
 Trava: `[ANATOMY LOCK - 2.5D MODULAR]`
 
-- **Silhueta adulta de stickman.** Altura em cabeças: adulto 3,5; forte 3,3; mulher 3,4; velho 3,2; menino 2,7; avó 2,4. As outras medidas estão na skill.
+- **Silhueta adulta de stickman.** Altura em cabeças: adulto 3,5; forte 3,3; mulher 3,4; velho 3,2; menino 2,7; avó 2,4; criança de 4 a 5 anos, bem menor que o menino. As outras medidas estão na skill.
 - **Cabeça:** branca sólida, quase redonda, com contorno grosso. Olhos ovais pretos em pé, sobrancelha em traço e boca pequena. Lágrima, suor ou marca de raiva, só quando a cena pede.
 - **Corpo que gira de verdade** (padrão desde 29/12/2026): a cabeça é uma bola, o cabelo dá a volta nela, e o tronco é uma cápsula com espessura e a mesma altura em qualquer ângulo. De lado, vê-se o lado: o braço de trás passa por trás do tronco, e os pés apontam para onde o corpo olha. Nunca o desenho de frente espremido. A virada leva de 8 a 12 quadros ou acontece no corte.
 - **Braços e pernas:** tubo escuro e fino, com curva macia no lugar da junta. Mãos em luva, sem dedos. Pés curtos.
@@ -41,6 +41,7 @@ Travas: `[VOLUME, SOMBRA & PROFUNDIDADE]` e `[OVERLAP & LAYER LOCK - Z-ORDER]`
 - **Efeito é matéria:** energia, poeira, fumaça e explosão são formas 3D sólidas, que somem encolhendo. A energia na mão envolve a mão inteira. O brilho não lava o personagem nem o chão. Facho de luz nasce estreito na lâmpada, abre no chão e some antes de chegar perto da câmera.
 - **Tudo apoiado:** o pé pisa inteiro no chão, quem senta tem perna na frente do móvel, e a mão passa inteira na frente do que segura. Sem pano solto em volta de gente nem enfeite que a fala não pede. Nada do fundo termina no ar nem deixa fresta.
 - **Todo objeto tem frente:** o punho da luva vai na frente do golpe, o fio da lâmina encontra o alvo, e quem voa vai de bico para a frente.
+- **Gente em veículo:** quadril no assento, mãos no guidão, um pé no chão ou no pedal, rosto visível de lado. Tombado, o veículo se apoia nas rodas de fora, sem entrar no chão.
 - **Nada entra em nada:** cada coisa fica inteira na frente ou inteira atrás da outra, e quem está atrás de um móvel fica todo depois da borda.
   - Objeto erguido fica todo acima do cabelo, com as mãos nos cantos de baixo; abraçado, todo na frente do corpo, abaixo do queixo. O que se segura com as duas mãos fica entre elas, com as duas à vista.
   - O que vem em quantidade (carta, folha, gente) tem lugar próprio, em fileira ou camada, nunca sorteado, longe do rosto e das mãos do principal.
@@ -73,7 +74,8 @@ Trava: `[PACING LOCK]`
 
 **As cinco partes** são as das instruções do projeto. Num vídeo de 80 s:
 
-- a ação absurda está no primeiro quadro, com o corpo todo em movimento, e o gancho fecha até uns 5 s;
+- a ação absurda está no primeiro quadro, com o corpo todo em movimento, a voz entra junto com ele (0,2 s), e o gancho fecha até uns 5 s;
+- se a abertura é uma sequência (vários fazendo a mesma coisa), cada um aparece inteiro, completa a ação e fica uns 10 quadros parado antes do próximo. A piada vem no último;
 - perto dos 22 s, a história vira contra o protagonista;
 - a explicação só entra depois de uns 55%, e o clímax vai de 58 a 70 s;
 - o encerramento diz o que é fato, teoria ou lenda, dá o dado final e faz a pergunta.
@@ -106,7 +108,7 @@ Trava: `[PACING LOCK]`
 
 - Gerada fora do Claude, no Google AI Studio (`https://aistudio.google.com/generate-speech`), voz Puck, com esta instrução de estilo:
   `Narrador brasileiro empolgado, tom de conversa entre fãs de anime, ritmo médio e bem claro, sem pressa, pausas naturais no fim de cada frase, suspense na parte final`
-- Nunca cortada nem acelerada: a imagem segue a voz.
+- Nunca cortada nem acelerada: a imagem segue a voz. Para dar tempo a uma ação, pode abrir uma pausa entre duas frases: os efeitos sobem uns 6 dB nela, e a voz volta no quadro em que a piada chega.
 - **Mudou um trecho?** Regravar só ele. Entram apenas as frases novas, na pausa entre frases e com o volume das vizinhas, e cada gesto volta para a sua palavra.
 - A voz-guia sintética serve só para a prévia e nunca é publicada.
 
@@ -118,6 +120,8 @@ Trava: `[PACING LOCK]`
 | O gancho entregava o motivo, e a fala seguinte não puxava a história | "Gancho e passagens" (seção 4) | no roteiro, lendo em voz alta a emenda de cada parágrafo, e na amostra de 10 s |
 | O vídeo passou de 90 s, duas vezes | fazer a conta da seção 4; lista de ações gasta mais | no roteiro |
 | A roupa rasgada voltou inteira | o que rasga, quebra ou se perde continua assim até o fim, inclusive na abertura que mostra o futuro | na prévia |
+| A abertura passou rápido demais para entender cada derrapada, e a voz demorou a entrar | "As cinco partes" (seção 4) e a pausa entre frases (seção 7) | na amostra da abertura, vendo uma vez só, sem pausar |
+| Cinco veículos saíam da porteira um de dentro do outro, visto só na checagem final | quem espera fora do quadro já espera em fila, com lugar próprio; a checagem de peças é escrita junto com as cenas | `tools/cruza.mjs`, antes da prévia inteira |
 | Só um braço socava, as duas mãos ficaram do mesmo lado da bola de energia, e o soco acertou a luz, não a heroína | golpes seguidos alternam os braços, a energia fica entre as mãos, o golpe encosta no corpo, e quem cai fica no chão até a piada ser lida | na folha e na amostra, no quadro do contato |
 | Barba parecia touca, topete parecia boina, menina tinha corpo de homem, e isso só foi visto na prévia inteira | o elenco inteiro, com cabelo, roupa, pose e criatura nova, vai grande na folha antes das cenas; cabelo branco leva mechas e um acessório de cor forte | na folha de personagens |
 | Vídeo com cara de 2D, três vezes; depois, personagem chapado de lado e anatomia quebrada no chão | profundidade (seção 3), câmera que viaja (seção 4), corpo que gira e pose de verdade (seção 2) | na prévia, com a régua; a volta completa e cada pose na folha; `tools/estalos.mjs`, do kit |
