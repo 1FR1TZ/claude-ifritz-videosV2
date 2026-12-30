@@ -1,10 +1,10 @@
 # Padrão de vídeo do ANIMEZORDE V2
 
 Todo vídeo do @animezorde sai neste padrão. O texto é o mesmo no projeto do Claude e no GitHub (`v2/PADRAO_DE_VIDEO.md`).
-Última revisão: 29/12/2026, depois de "Akira Slide - A freada que todo mundo copiou".
+Última revisão: 30/12/2026, depois de "Kenpachi - Forte demais".
 
 - **O que vale, em ordem:** a conversa com o dono do canal, as instruções do projeto (Prompt Mestre), este documento, o `SHORT_AI_BLUEPRINT.md` e a skill `animezorde-v2-studio`. Entre duas regras, vale a mais recente.
-- **Modelos aprovados:** "O velho que queimou a colheita" (imagem, luz, legenda e som) e "O teste do copo" (câmera, cenário e formato "como funciona"). "Akira Slide", com veículos em 3D e gente montada, é o ponto de partida do próximo.
+- **Modelos aprovados:** "O velho que queimou a colheita" (imagem, luz, legenda e som) e "O teste do copo" (câmera, cenário e formato "como funciona"). "Kenpachi - Forte demais", com luta de espada e monstro em 3D, é o ponto de partida do próximo.
 - **Nada do modelo antigo (v1) entra.**
 
 ## 1. O que está travado
@@ -12,7 +12,7 @@ Todo vídeo do @animezorde sai neste padrão. O texto é o mesmo no projeto do C
 - **As travas do dono do canal** estão nas seções 2, 3 e 4. O visual aprovado só muda se ele pedir.
 - **Proibido:** 3D realista ou escultórico, detalhe facial a mais (só moça tem cílio) e o que quebrar a identidade das referências.
 - **A obra se reconhece por indícios:** nome na fala e na legenda, cenário do mesmo tipo com desenho nosso, objeto genérico e situação contada do nosso jeito. Personagem protegido, roupa-assinatura, símbolo, fala e cena famosa não são copiados. Pessoa real com nome nunca é desenhada.
-- **Pedido de personagem "igual" ou "parecido" com o da obra:** dizer não uma vez, sem versão disfarçada (nem só pela cor da roupa ou do cabelo), e mandar opções nossas numeradas. Já a imagem de um personagem original que o dono do canal manda é redesenhada de perto no nosso boneco: contorno, cabelo, roupa e cor.
+- **Pedido de personagem "igual" ou "parecido" com o da obra:** dizer não uma vez, sem versão disfarçada (nem só pela cor da roupa ou do cabelo, nem somando os acessórios dele um a um), e mandar opções nossas numeradas. Já a imagem de um personagem original que o dono do canal manda é redesenhada de perto no nosso boneco: contorno, cabelo, roupa e cor.
 - **O elenco combina com a obra:** quem representa um personagem citado é do mesmo tipo (herói de capa, vampira, ninja), sexo e papel dele, com desenho nosso, e a ligação é feita pelo nome. Roupa, cabelo e criatura têm cara de anime, e ninguém parece figurante.
 
 ## 2. O boneco
@@ -41,6 +41,8 @@ Travas: `[VOLUME, SOMBRA & PROFUNDIDADE]` e `[OVERLAP & LAYER LOCK - Z-ORDER]`
 - **Efeito é matéria:** energia, poeira, fumaça e explosão são formas 3D sólidas, que somem encolhendo. A energia na mão envolve a mão inteira. O brilho não lava o personagem nem o chão. Facho de luz nasce estreito na lâmpada, abre no chão e some antes de chegar perto da câmera.
 - **Tudo apoiado:** o pé pisa inteiro no chão, quem senta tem perna na frente do móvel, e a mão passa inteira na frente do que segura. Sem pano solto em volta de gente nem enfeite que a fala não pede. Nada do fundo termina no ar nem deixa fresta.
 - **Todo objeto tem frente:** o punho da luva vai na frente do golpe, o fio da lâmina encontra o alvo, e quem voa vai de bico para a frente.
+- **Espada na mão:** o punho fecha no cabo, e a lâmina sai dele em ângulo, nunca na linha do antebraço. No golpe, ela encosta no alvo, e a ponta aparece inteira. Quem luta de espada bate sempre com ela, e quem o enfrenta também tem a sua.
+- **Corte de anime:** a linha branca desce, tudo para por um instante, e as metades se separam. Por dentro, uma cor lisa só: sem sangue, sem miolo e sem semente.
 - **Gente em veículo:** quadril no assento, mãos no guidão, um pé no chão ou no pedal, rosto visível de lado. Tombado, o veículo se apoia nas rodas de fora, sem entrar no chão.
 - **Nada entra em nada:** cada coisa fica inteira na frente ou inteira atrás da outra, e quem está atrás de um móvel fica todo depois da borda.
   - Objeto erguido fica todo acima do cabelo, com as mãos nos cantos de baixo; abraçado, todo na frente do corpo, abaixo do queixo. O que se segura com as duas mãos fica entre elas, com as duas à vista.
@@ -70,11 +72,11 @@ Trava: `[PACING LOCK]`
 - O caminho passa rente a gente e objetos, por baixo de placa, por porta e por janela. No susto, a câmera recua enquanto a lente fecha, e o fundo cresce atrás do personagem.
 - O boneco troca de vista (frente, 3/4, perfil e costas) conforme a câmera dá a volta nele. Multidão se mexe.
 - Entre duas viagens, a câmera continua andando devagar. Pausa da voz com mais de 0,7 s pede recuo ou passo de lado.
-- **Régua:** `tools/movimento.py`, do kit, mede a prévia e o vídeo pronto. Metas: câmera 25, aproximação 22 e profundidade 25 ou mais (% da largura por segundo), e até 8% do tempo parado.
+- **Régua:** `tools/movimento.py`, do kit, mede uma versão pequena do vídeo inteiro antes da versão cheia, e depois o vídeo pronto. Metas: câmera 25, aproximação 22 e profundidade 25 ou mais (% da largura por segundo), e até 8% do tempo parado.
 
 **As cinco partes** são as das instruções do projeto. Num vídeo de 80 s:
 
-- a ação absurda está no primeiro quadro, com o corpo todo em movimento, a voz entra junto com ele (0,2 s), e o gancho fecha até uns 5 s;
+- a ação absurda está no primeiro quadro, com o corpo todo em movimento e todo mundo inteiro no quadro (quem ataca, o golpe e o resultado se entendem sem som), a voz entra junto com ele (0,2 s), e o gancho fecha até uns 5 s;
 - se a abertura é uma sequência (vários fazendo a mesma coisa), cada um aparece inteiro, completa a ação e fica uns 10 quadros parado antes do próximo. A piada vem no último;
 - perto dos 22 s, a história vira contra o protagonista;
 - a explicação só entra depois de uns 55%, e o clímax vai de 58 a 70 s;
@@ -121,14 +123,15 @@ Trava: `[PACING LOCK]`
 | O vídeo passou de 90 s, duas vezes | fazer a conta da seção 4; lista de ações gasta mais | no roteiro |
 | A roupa rasgada voltou inteira | o que rasga, quebra ou se perde continua assim até o fim, inclusive na abertura que mostra o futuro | na prévia |
 | A abertura passou rápido demais para entender cada derrapada, e a voz demorou a entrar | "As cinco partes" (seção 4) e a pausa entre frases (seção 7) | na amostra da abertura, vendo uma vez só, sem pausar |
-| Cinco veículos saíam da porteira um de dentro do outro, visto só na checagem final | quem espera fora do quadro já espera em fila, com lugar próprio; a checagem de peças é escrita junto com as cenas | `tools/cruza.mjs`, antes da prévia inteira |
+| Cinco veículos saíam um de dentro do outro; sinos, sofá, pão e lanterna encostavam em gente | cada coisa tem lugar próprio, com espaço entre uma e outra, inclusive fora do quadro; a checagem é escrita junto com as cenas | `tools/cruza.mjs` e os quadros ampliados, antes da prévia inteira |
+| A abertura mostrava só a barriga do monstro, e a luta não se entendia | causa e efeito inteiros no quadro: ele vem, leva o golpe e cai | na amostra da abertura, sem som |
 | Só um braço socava, as duas mãos ficaram do mesmo lado da bola de energia, e o soco acertou a luz, não a heroína | golpes seguidos alternam os braços, a energia fica entre as mãos, o golpe encosta no corpo, e quem cai fica no chão até a piada ser lida | na folha e na amostra, no quadro do contato |
-| Barba parecia touca, topete parecia boina, menina tinha corpo de homem, e isso só foi visto na prévia inteira | o elenco inteiro, com cabelo, roupa, pose e criatura nova, vai grande na folha antes das cenas; cabelo branco leva mechas e um acessório de cor forte | na folha de personagens |
+| Barba parecia touca, topete parecia boina, menina tinha corpo de homem, e isso só foi visto na prévia inteira | o elenco inteiro, com cabelo, roupa, arma na mão, pose e criatura nova, vai grande na folha antes das cenas, para o dono do canal ver; cabelo branco leva mechas e um acessório de cor forte | na folha de personagens |
 | Vídeo com cara de 2D, três vezes; depois, personagem chapado de lado e anatomia quebrada no chão | profundidade (seção 3), câmera que viaja (seção 4), corpo que gira e pose de verdade (seção 2) | na prévia, com a régua; a volta completa e cada pose na folha; `tools/estalos.mjs`, do kit |
 | Braços compridos demais para alcançar o copo | quem chega perto é o personagem, e o móvel encolhe se precisar; o braço não cresce | na prévia |
 | Facho de luz virou véu, gota e caco cobriram olho | nada transparente nem solto a menos de 1,5 m da câmera ou na frente do rosto | `tools/rosto_livre.mjs`, do kit, e a prévia |
 | Quem corria parecia andar de ré, em dois vídeos | quem se move olha para onde vai; a câmera acompanha de lado ou fica para trás, nunca gira na frente dele | `tools/sentido.mjs`, do kit, antes de toda prévia |
-| A luva batia com o lado do pulso, e a espada cortava com as costas da lâmina | "Todo objeto tem frente" (seção 3) | cada objeto ampliado, no quadro do contato |
+| A luva batia com o lado do pulso, e a espada foi segurada ou usada ao contrário, em dois vídeos | "Todo objeto tem frente" e "Espada na mão" (seção 3) | cada objeto ampliado, no quadro do contato |
 | Vistos de cima, os personagens viraram tiras finas | câmera com gente em quadro desce no máximo uns 55° | na prévia |
 | Placa cortada no fim do plano ou embaixo da legenda, e letra encostada na moldura | texto de cenário inteiro, com folga, e fora da faixa da legenda | primeiro e último quadro da parada, em tamanho cheio e com a legenda |
 | Gente afundada no sofá, carta dentro da cabeça, câmera atravessando árvore, folha atravessando o rabo de cavalo novo | "Tudo apoiado" e "Nada entra em nada" (seção 3); mudou cabelo ou roupa, conferir de novo o que passa perto | `tools/cruza.mjs`, com as peças deste vídeo, `tools/pisca.py` e a prévia ampliada em pé, assento, mão e cabeça |
